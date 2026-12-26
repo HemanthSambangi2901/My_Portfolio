@@ -4,266 +4,691 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hemanth Sambangi | Software Engineer</title>
-<meta name="description" content="Hemanth Sambangi, Software Engineer at UnifyApps. Java automation and full-stack web apps.">
+<meta name="description" content="Hemanth Sambangi, Software Engineer at UnifyApps. Step into the room: work, projects, skills and contact.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050816;--text:#fff;--mute:#a7adc4;--line:#ffffff1f;--card:#ffffff08;--accent:#f5b85c}
+:root{--bg:#050816;--text:#f4f4ff;--mute:#b4b9d0;--line:#ffffff26;--accent:#f5b85c;--cream:#fff2dc}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{width:min(1120px,100% - 40px);margin:auto}
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:linear-gradient(#050816ee,#05081600)}
-.logo{font-weight:800;letter-spacing:.02em}
-nav{display:flex;gap:4px;border:1px solid var(--line);border-radius:99px;padding:4px;backdrop-filter:blur(10px);background:#05081699}
-nav a{padding:5px 14px;border-radius:99px;font-size:14px;color:#dfe2ee}
-nav a:hover{background:#ffffff14}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:linear-gradient(#050816dd,#05081600)}
+.logo{font-weight:800}
+nav{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:4px;backdrop-filter:blur(10px);background:#05081688}
+nav button{padding:4px 14px;border-radius:99px;font-size:14px}
+nav button:hover,nav button.on{background:var(--cream);color:var(--bg)}
 .talk{font-weight:600;font-size:14px}
-h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.95}
-h2{font-size:clamp(44px,9vw,112px);text-transform:uppercase;margin-bottom:36px}
-section{padding:110px 0;position:relative}
-.screen{min-height:100svh;padding:0;overflow:hidden;display:flex;flex-direction:column}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.92;text-transform:uppercase}
+canvas{display:block;width:100%;height:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hero-foot{position:absolute;bottom:32px;left:0;right:0;text-align:center;color:var(--mute);padding:0 20px}
-.hero-foot b{display:block;color:var(--text);font-size:clamp(18px,2.6vw,26px)}
-.sky h2{position:relative;padding:110px 28px 0;pointer-events:none}
-.sky p{position:relative;margin:auto 28px 32px;max-width:340px;color:#dfe2ee;background:#050816cc;border-radius:14px;padding:12px 16px}
-.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
-.stars svg{position:absolute;left:0;top:0;width:100%;height:200px;overflow:visible}
-.star{position:relative;padding-top:var(--y)}
-.star i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px #ffffff66;margin-bottom:18px}
-.star h3{font-size:clamp(20px,2.6vw,32px);line-height:1.1;margin-bottom:8px}
-.star p{color:var(--mute);font-size:14px}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
-.marquee div{display:inline-block;animation:run 36s linear infinite}
-.marquee span{font-size:22px;font-weight:600;margin-right:44px;color:#cfd3e4}
-.marquee span::after{content:"✦";color:var(--accent);margin-left:44px;font-size:14px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin>canvas{position:absolute;inset:0}
+.big{position:absolute;left:28px;top:96px;right:28px;font-size:clamp(52px,11vw,168px);text-shadow:0 4px 40px #0008;pointer-events:none}
+.cap{position:absolute;left:28px;bottom:30px;max-width:380px;color:#e3e6f5;text-shadow:0 1px 12px #000}
+.pill{border:1px solid #ffffff90;border-radius:99px;padding:11px 24px;font-weight:600;font-size:15px;display:inline-block}
+.pill:hover,.pill.solid{background:var(--cream);border-color:var(--cream);color:var(--bg)}
+.corner{position:absolute;right:28px;bottom:30px;z-index:3}
+
+#hero .foot{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:var(--mute);padding:0 20px}
+#hero .foot b{display:block;color:var(--text);font-size:clamp(18px,2.6vw,26px)}
+
+#why{height:330vh}
+.node{position:absolute;transform:translate(-7px,-7px);opacity:0;transition:opacity .5s}
+.node.on{opacity:1}
+.node i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 26px 8px #ffffff55;margin-bottom:16px}
+.node b{display:block;font-size:clamp(22px,3vw,40px);line-height:1.1;margin:0 0 6px 16px}
+.node span{display:block;font-size:14px;margin-left:16px;max-width:200px;line-height:1.45}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+#story{height:460vh}
+#story .big,#story .cap{transition:opacity .35s,transform .35s}
+#story .fade{opacity:0;transform:translateY(24px)}
+
+#room{height:1100vh}
+#room .big{font-size:clamp(46px,8.5vw,128px)}
+#room .pin::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(#05081600,#050816ee);pointer-events:none}
+#r-cap,#r-btn{z-index:2}
+#count{position:absolute;right:28px;top:92px;font:13px ui-monospace,monospace;color:var(--mute)}
+#index{position:absolute;left:28px;right:28px;bottom:22px;display:grid;grid-template-columns:repeat(9,1fr);gap:10px;z-index:2}
+#index button{text-align:left;border-top:1px solid #ffffff55;padding-top:8px;font-weight:600;font-size:clamp(12px,1.3vw,18px);white-space:nowrap}
+#index button small{display:block;font:11px ui-monospace,monospace;color:var(--mute)}
+.spot{position:absolute;transform:translate(-50%,-9px);display:grid;justify-items:center;font-size:12px;font-weight:600;text-shadow:0 1px 6px #000;z-index:1}
+.spot[hidden]{display:none}
+.spot::before{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff40;animation:ping 2s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 10px #ffffff10}}
+#room.close #index,#room.close .spot,#room:not(.close) #count,#room:not(.close) .corner,#room:not(.close) .cap{display:none}
+#room.close .cap{right:220px}
+.noroom #room{height:auto}.noroom #room .pin{height:auto;position:static;padding:180px 0 40px;min-height:60vh}.noroom #index{position:static;margin:40px 28px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.noroom #index{display:grid!important}
+
+#talk{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:100px 20px;position:relative;overflow:hidden}
+#talk>canvas{position:absolute;inset:0}
+#talk>*:not(canvas){position:relative}
+#talk h2{font-size:clamp(64px,17vw,250px);background:linear-gradient(#fff 45%,#8f93ab);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+#close{padding:90px 20px 60px;background:linear-gradient(#0c1130,#1b2050 60%,#4a3560);overflow:hidden}
+#close h3{font-size:clamp(56px,11vw,150px);color:var(--cream);letter-spacing:-.04em;line-height:1;max-width:1180px;margin:0 auto}
+.line{display:flex;justify-content:center;gap:clamp(14px,4vw,60px);flex-wrap:wrap;margin-top:40px;padding-top:30px;border-top:2px solid #d9b27c;border-radius:50% 50% 0 0/28px}
+.hang{position:relative;width:250px;height:350px;border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 24px 40px #0007;rotate:8deg;transform-origin:50% 0;transition:rotate .5s,translate .5s}
+.hang:nth-child(2){rotate:-6deg}.hang:nth-child(3){rotate:5deg}
+.hang:hover{rotate:0deg;translate:0 -8px}
+.hang::before{content:"";position:absolute;top:-20px;left:calc(50% - 8px);width:16px;height:42px;border-radius:4px;background:#b98a50;box-shadow:inset 0 -18px 0 #a2733c}
+.hang em{font-style:normal;font-weight:800;font-size:110px;line-height:1;margin:auto}
+.hang b{font-size:28px;line-height:1.2}
+.hang small{font-size:13px}
+
+#bento{display:grid;grid-template-columns:minmax(240px,380px) 1fr 1fr 1fr;gap:16px;max-width:1360px;margin:0 auto;padding:80px 20px}
+.tile{border-radius:22px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative}
+.tile b{font-size:clamp(24px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
+.tile span{font-size:14px}
+.tile>small{position:absolute;top:18px;left:24px;font-weight:600}
+#card{grid-row:span 3;border:2px solid #c9a15c;background:radial-gradient(circle at 50% 42%,#4a3818,#0e0b08 70%);padding:18px;align-items:center;justify-content:center;gap:18px;color:#e9c983;text-align:center;min-height:560px}
+#card img{width:72%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px double #e9c983;filter:sepia(.55) contrast(1.05);background:#2a2014}
+#card .corner-j{position:absolute;font:800 40px/1 Georgia,serif;text-align:center}
+#card strong{letter-spacing:.3em;border-block:1px solid #c9a15c;padding:8px 0;width:100%}
+.t-head{grid-column:span 3;background:#e8a23c;color:#1c1105;padding:0;justify-content:space-between}
+.t-head b{font-size:clamp(40px,7vw,104px);padding:32px 28px;letter-spacing:-.04em}
+.ticker{background:#1c1105;color:var(--cream);white-space:nowrap;overflow:hidden;padding:12px 0}
+.ticker div{display:inline-block;animation:run 30s linear infinite}
+.ticker i{font-style:normal;margin-right:22px;font-weight:600}
+.ticker i::after{content:"♠";color:#e8a23c;margin-left:22px}
 @keyframes run{to{transform:translateX(-50%)}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
-.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:28px;transition:border-color .25s,transform .25s}
-.card:hover{border-color:#f5b85c80;transform:translateY(-4px)}
-.card h3{font-size:24px;line-height:1.2;margin-bottom:10px}
-.card p,.card li{color:var(--mute)}
-.card ul{padding-left:18px}
-.card small{display:block;color:var(--accent);font-weight:600;margin-bottom:8px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;color:#dfe2ee}
-.more{display:inline-block;margin-top:18px;font-weight:600;color:var(--accent)}
-.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
-.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid var(--line);background:var(--card)}
-.about p{font-size:clamp(19px,2.4vw,27px);line-height:1.45}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{border:1px solid #ffffff80;border-radius:99px;padding:11px 24px;font-weight:600;font-size:15px}
-.btn:hover,.btn.main{background:#fff;color:var(--bg)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.js .reveal{opacity:0;transform:translateY(28px);transition:.7s ease}
-.js .reveal.in{opacity:1;transform:none}
-@media(max-width:860px){
+.t-day{background:radial-gradient(circle at 84% 20%,#fff6d0 0 34px,#ffd277 36px,#f59358);color:#2a1305}
+.t-night{grid-column:span 2;background:radial-gradient(circle at 86% 24%,#f6ecd6 0 30px,#4a579a 34px,#101a48 60%)}
+.t-chess{background:#b4261f;color:var(--cream);padding-top:88px}
+#squares{position:absolute;inset:18px 18px auto;display:grid;grid-template-columns:repeat(7,1fr);height:52px}
+#squares button{background:#6f1410;color:#111;font-size:30px;line-height:1}
+#squares button:nth-child(odd){background:#f1dcae}
+.t-num{background:#2446c4}.t-num b{font-size:clamp(56px,7vw,100px)}
+.t-tea{background:#d89a63;color:#2a1305;text-align:left}
+.t-tea::after{content:"";position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#b0683a;border:10px solid #fff4e0}
+footer{border-top:1px solid var(--line);padding:26px 28px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+dialog{margin:auto;width:min(720px,calc(100% - 28px));max-height:86svh;overflow:auto;background:#0d1230;color:var(--text);border:1px solid var(--line);border-radius:24px;padding:32px}
+dialog::backdrop{background:#02040cc0;backdrop-filter:blur(6px)}
+dialog h4{font-size:34px;line-height:1.1;margin-bottom:18px;letter-spacing:-.02em}
+dialog h5{font-size:19px;margin-top:22px;line-height:1.3}
+dialog small{color:var(--accent);font-weight:600;display:block}
+dialog p,dialog li{color:var(--mute)}
+dialog ul{padding-left:20px}
+dialog .x{float:right;font-size:28px;line-height:1}
+dialog .row{justify-content:flex-start;margin-top:24px}
+dialog img{width:120px;height:120px;object-fit:cover;border-radius:18px;float:left;margin:0 18px 8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
+textarea{width:100%;min-height:130px;background:var(--cream);color:#231a0c;font:16px/1.6 ui-monospace,monospace;border:0;border-radius:8px;padding:16px;margin-top:14px}
+
+@media(max-width:900px){
  nav{display:none}
- .two,.about{grid-template-columns:1fr}
- .about img{max-width:240px}
- .stars{grid-template-columns:1fr;border-left:1px solid var(--line);padding-left:20px}
- .stars svg{display:none}
- .star{padding-top:0;padding-bottom:18px}
- .star i{position:absolute;left:-27px;top:10px}
+ #index{grid-template-columns:repeat(3,1fr);gap:6px}
+ .corner{left:28px;right:auto;bottom:24px}
+ #room.close .cap{right:28px;bottom:92px}
+ .node b{font-size:21px;margin-left:12px}.node span{display:none}
+ #bento{grid-template-columns:1fr}
+ #card,.t-head,.t-night{grid-column:auto;grid-row:auto}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee div{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.ticker div,.spot::before{animation:none}}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">HEMANTH.</a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-  <a class="talk" href="#contact">Let's talk</a>
+  <a class="logo" href="#hero">HEMANTH.</a>
+  <nav aria-label="Room"><button data-go="1">Resume</button><button data-go="2">Projects</button><button data-go="3">Experience</button><button data-go="4">Skills</button><button data-go="5">Education</button><button data-go="7">Contact</button></nav>
+  <a class="talk" href="#talk">Let's talk</a>
 </header>
 
-<main id="top">
-<section class="screen" id="hero">
+<main>
+<section id="hero" class="pin" style="position:relative">
   <canvas id="name" aria-hidden="true"></canvas>
   <h1 class="sr">Hemanth Sambangi</h1>
-  <p class="hero-foot"><b>Software Engineer at UnifyApps</b>Java automation and full-stack web apps. Scroll to see more.</p>
+  <p class="foot"><b>Software Engineer at UnifyApps</b>Java automation and full-stack web apps. Scroll down.</p>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2 class="reveal">Why me?</h2>
-    <div class="stars reveal">
-      <svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.6,127 20.6,87 40.7,107 60.7,47 80.7,7" fill="none" stroke="#ffffff55" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-      <div class="star" style="--y:120px"><i></i><h3>DSA</h3><p>160 days of problem solving<br>C++, Java, Python</p></div>
-      <div class="star" style="--y:80px"><i></i><h3>Web</h3><p>MERN apps<br>Auth and dashboards</p></div>
-      <div class="star" style="--y:100px"><i></i><h3>Cloud</h3><p>Serverless on AWS<br>Lambda, S3, DynamoDB</p></div>
-      <div class="star" style="--y:40px"><i></i><h3>Testing</h3><p>Playwright and TestNG<br>Reusable Java components</p></div>
-      <div class="star" style="--y:0px"><i></i><h3>APIs</h3><p>API Manager policies<br>OAuth 2.0 and JWT</p></div>
-    </div>
+<section id="why">
+  <div class="pin">
+    <canvas id="earth" aria-hidden="true"></canvas>
+    <h2 class="big">Why me?</h2>
+    <svg id="lines" aria-hidden="true"><polyline fill="none" stroke="#ffffff66"/></svg>
+    <div class="node" data-x=".06" data-y=".56"><i></i><b>DSA</b><span>160 days of problem solving in Java, C++ and Python</span></div>
+    <div class="node" data-x=".25" data-y=".43"><i></i><b>Web</b><span>MERN apps with auth and dashboards</span></div>
+    <div class="node" data-x=".44" data-y=".52"><i></i><b>Cloud</b><span>Serverless on AWS with Lambda, S3 and DynamoDB</span></div>
+    <div class="node" data-x=".63" data-y=".38"><i></i><b>Testing</b><span>Playwright, TestNG and reusable Java components</span></div>
+    <div class="node" data-x=".82" data-y=".24"><i></i><b>APIs</b><span>API Manager policies, OAuth 2.0 and JWT</span></div>
+    <p class="cap">I learned the basics, built full apps and shipped to the cloud. Now I make API platforms hold up.</p>
+    <button class="pill corner" data-go="0">Skip to the room</button>
   </div>
 </section>
 
-<section class="screen sky">
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <h2>From<br>Bobbili</h2>
-  <p>I'm Hemanth, from Bobbili in Andhra Pradesh. I studied in Visakhapatnam and now build software for a living.</p>
+<section id="story">
+  <div class="pin">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <h2 class="big" id="s-title"></h2>
+    <p class="cap" id="s-cap"></p>
+    <button class="pill corner" data-go="0">Skip to the room</button>
+  </div>
 </section>
 
-<div class="marquee" aria-label="Skills"><div id="run">
-  <span>Java</span><span>Playwright</span><span>TestNG</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>MySQL</span><span>AWS</span><span>Python</span><span>C++</span><span>JavaScript</span>
-</div></div>
+<section id="room">
+  <div class="pin">
+    <canvas id="three" aria-label="A desk in a study. Use the numbered list to open each part."></canvas>
+    <h2 class="big" id="r-title">Come in.</h2>
+    <span id="count"></span>
+    <p class="cap" id="r-cap"></p>
+    <button class="pill solid corner" id="r-btn"></button>
+    <div id="spots"></div>
+    <div id="index"></div>
+  </div>
+</section>
 
-<section id="about">
-  <div class="wrap about reveal">
+<section id="talk">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <h2>Let's talk</h2>
+  <div class="row">
+    <button class="pill" data-open="about">About</button><button class="pill" data-open="resume">Resume</button><button class="pill" data-open="projects">Projects</button><button class="pill" data-open="skills">Skills</button><button class="pill solid" data-open="contact">Contact me</button>
+  </div>
+</section>
+
+<section id="close">
+  <h3>Stay close</h3>
+  <div class="line">
+    <a class="hang" style="background:#0a66c2" href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" rel="noopener"><em>in</em><b>LinkedIn</b><small>Where the work is.</small></a>
+    <a class="hang" style="background:#f3e9d6;color:#181410" href="https://github.com/HemanthSambangi2901" target="_blank" rel="noopener"><em>&lt;/&gt;</em><b>GitHub</b><small>Code you can read.</small></a>
+    <a class="hang" style="background:linear-gradient(160deg,#c2362f,#f0a23a)" href="mailto:hemanthsambangi2901@gmail.com"><em>@</em><b>Email</b><small>The fastest way to reach me.</small></a>
+  </div>
+</section>
+
+<section id="bento" aria-label="At a glance">
+  <div class="tile" id="card">
+    <span class="corner-j" style="top:16px;left:18px">H<br>♠</span>
     <img src="https://raw.githubusercontent.com/HemanthSambangi2901/My_Portfolio/HEAD/assets/photo.jpeg" alt="Hemanth Sambangi">
-    <div>
-      <p>I'm a Computer Science graduate who likes things that work properly: clean code, solid tests and interfaces people can use without a manual.</p>
-      <div class="btns"><a class="btn main" href="#projects">See my work</a><a class="btn" href="https://hemanth-portfolio-theta.vercel.app/resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
-    </div>
+    <strong>BUILD · TEST · SHIP</strong>
+    <span class="corner-j" style="bottom:16px;right:18px;rotate:180deg">H<br>♠</span>
   </div>
-</section>
-
-<section>
-  <div class="wrap two">
-    <article class="card reveal"><small>By day</small><h3>I test and build API platforms</h3><p>Rate limiting, cache and timeout policies, plus Java automation behind 1,500+ tests at UnifyApps.</p></article>
-    <article class="card reveal"><small>By night</small><h3>I build my own apps</h3><p>A job portal, a learning platform and an expense splitter, all full-stack JavaScript.</p></article>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2 class="reveal">Experience</h2>
-    <div class="three">
-      <article class="card reveal"><small>June 2026 – Present</small><h3>Software Engineer, UnifyApps</h3>
-        <ul><li>API Manager policies: rate limiting, cache and timeout</li><li>Reusable Java automation components with Playwright and TestNG</li><li>OAuth 2.0 grant flows and RS256 JWT signing</li></ul></article>
-      <article class="card reveal"><small>May – July 2025 · Virtual</small><h3>Android Developer Intern, AICTE</h3><p>Built, tested and deployed Android apps with Kotlin and Jetpack Compose in the Google Android Developer internship.</p></article>
-      <article class="card reveal"><small>May – July 2024 · Virtual</small><h3>Cloud Developer Intern, AICTE</h3><p>Designed and deployed a serverless web app on AWS with EC2, Lambda, S3 and DynamoDB.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <h2 class="reveal">Projects</h2>
-    <div class="two">
-      <article class="card reveal"><small>Expense sharing</small><h3>Splitly</h3><p>Split group expenses four ways and settle up with the fewest payments.</p><div class="tags"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>JWT</span></div><a class="more" href="https://github.com/HemanthSambangi2901/SplitBillApp" target="_blank" rel="noopener">View code ↗</a></article>
-      <article class="card reveal"><small>June 2025</small><h3>Job Portal</h3><p>Job search and resume upload for seekers, with a recruiter dashboard to manage listings and applications.</p><div class="tags"><span>MERN</span><span>Clerk</span><span>Sentry</span><span>Vercel</span></div></article>
-      <article class="card reveal"><small>September 2025</small><h3>Learning Management System</h3><p>Role-based access, course management and student progress tracking.</p><div class="tags"><span>MERN</span><span>Clerk</span><span>RBAC</span><span>Vercel</span></div></article>
-      <article class="card reveal"><small>May 2024</small><h3>Serverless Web App</h3><p>A real-time visitor counter on AWS, served through S3 and CloudFront.</p><div class="tags"><span>Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>S3</span></div></article>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <h2 class="reveal">Education</h2>
-    <div class="three">
-      <article class="card reveal"><small>Nov 2022 – Apr 2026</small><h3>B.Tech, Computer Science</h3><p>Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam. CGPA 8.92 / 10.</p></article>
-      <article class="card reveal"><small>Certifications</small><h3>Always learning</h3><ul><li>GfG 160: 160 Days of Problem Solving</li><li>The Complete Full-Stack Web Development Bootcamp, Udemy</li></ul></article>
-      <article class="card reveal"><small>Off the keyboard</small><h3>Opening batsman</h3><p>Played for the CSE department in the GPL cricket tournament two years running.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap reveal">
-    <h2>Let's talk</h2>
-    <p style="color:var(--mute)">It's <b id="clock">--:--</b> in India. Say hello.</p>
-    <div class="btns">
-      <a class="btn main" href="mailto:hemanthsambangi2901@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/HemanthSambangi2901" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
+  <div class="tile t-head"><b>Builder and tester</b><div class="ticker"><div id="tick"><i>Java</i><i>Playwright</i><i>TestNG</i><i>React</i><i>Node.js</i><i>MongoDB</i><i>AWS</i><i>Android</i><i>Cricket</i></div></div></div>
+  <div class="tile t-day"><small>By day</small><b>I test API platforms</b><span>Software Engineer, UnifyApps</span></div>
+  <div class="tile t-night"><small>By night</small><b>I build apps</b><span>A job portal, a learning platform and an expense splitter</span></div>
+  <div class="tile t-chess"><div id="squares" role="group" aria-label="Walk the pawn across the board"></div><b>One square at a time.</b><span>Tap the next square and walk the pawn across.</span></div>
+  <div class="tile t-num"><b>8.92</b><span>B.Tech CGPA out of 10</span></div>
+  <div class="tile t-tea"><small id="clock"></small><b>Chai?</b></div>
 </section>
 </main>
+<footer><span>Designed and built by Hemanth Sambangi</span><a href="#hero">Back to top ↑</a></footer>
 
-<footer><div class="wrap"><span>Designed and built by Hemanth Sambangi</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="panel" aria-labelledby="p-title"><button class="x" aria-label="Close">×</button><h4 id="p-title"></h4><div id="p-body"></div></dialog>
+
+<template id="t-resume">
+  <img src="https://raw.githubusercontent.com/HemanthSambangi2901/My_Portfolio/HEAD/assets/photo.jpeg" alt="">
+  <p>Computer Science graduate and Software Engineer at UnifyApps, with a strong foundation in data structures, algorithms and full-stack web development.</p>
+  <div class="row" style="clear:both"><a class="pill solid" href="https://hemanth-portfolio-theta.vercel.app/resume.pdf" target="_blank" rel="noopener">Open resume PDF ↗</a></div>
+</template>
+<template id="t-projects">
+  <h5>Splitly</h5><p>Split group expenses and settle up with the fewest payments. MongoDB, Express, React, Node.js, JWT.</p><p><a style="color:var(--accent)" href="https://github.com/HemanthSambangi2901/SplitBillApp" target="_blank" rel="noopener">View code ↗</a></p>
+  <h5>Job Portal</h5><small>June 2025</small><p>Job search and resume upload, with a recruiter dashboard for listings and applications. MERN, Clerk, Sentry, Vercel.</p>
+  <h5>Learning Management System</h5><small>September 2025</small><p>Role-based access, course management and progress tracking. MERN, Clerk, Vercel.</p>
+  <h5>Serverless Web App</h5><small>May 2024</small><p>A real-time visitor counter on AWS. Lambda, API Gateway, DynamoDB, S3, CloudFront.</p>
+</template>
+<template id="t-experience">
+  <h5>Software Engineer, UnifyApps</h5><small>June 2026 – Present</small><ul><li>API Manager policies: rate limiting, cache and timeout</li><li>Reusable Java automation components with Playwright and TestNG</li><li>OAuth 2.0 grant flows and RS256 JWT signing</li></ul>
+  <h5>Android Developer Intern, AICTE</h5><small>May – July 2025 · Virtual</small><p>Built and deployed Android apps with Kotlin and Jetpack Compose.</p>
+  <h5>Cloud Developer Intern, AICTE</h5><small>May – July 2024 · Virtual</small><p>Deployed a serverless web app on AWS with EC2, Lambda, S3 and DynamoDB.</p>
+</template>
+<template id="t-skills">
+  <h5>Languages</h5><div class="tags"><span>C</span><span>C++</span><span>Java</span><span>Python</span><span>JavaScript</span><span>SQL</span><span>HTML</span><span>CSS</span></div>
+  <h5>Web and data</h5><div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>MySQL</span></div>
+  <h5>Automation</h5><div class="tags"><span>Playwright</span><span>TestNG</span><span>Allure</span><span>Gradle</span></div>
+  <h5>Tools and cloud</h5><div class="tags"><span>AWS</span><span>Vercel</span><span>Git</span><span>GitHub</span><span>Postman</span><span>VS Code</span><span>IntelliJ IDEA</span><span>Android Studio</span></div>
+  <h5>Core concepts</h5><div class="tags"><span>OOP</span><span>Data Structures</span><span>Algorithms</span></div>
+</template>
+<template id="t-education">
+  <h5>B.Tech, Computer Science and Engineering</h5><small>Nov 2022 – Apr 2026 · CGPA 8.92 / 10</small><p>Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam.</p>
+  <h5>Coursework</h5><p>Data Structures, Operating Systems, OOP, Database Management, Machine Learning, Computer Networks, FLAT, Computer Organization.</p>
+</template>
+<template id="t-awards">
+  <h5>GfG 160</h5><p>160 Days of Problem Solving, a 22-week course by GeeksforGeeks.</p>
+  <h5>Full-Stack Web Development Bootcamp</h5><p>Udemy.</p>
+  <h5>Opening batsman</h5><p>Played for the CSE department in the GPL cricket tournament two years running.</p>
+</template>
+<template id="t-contact">
+  <p>Write me a letter. The typewriter on the desk types what you type.</p>
+  <label class="sr" for="letter">Your message</label><textarea id="letter" placeholder="Dear Hemanth,"></textarea>
+  <div class="row"><button class="pill solid" id="send">Open in your email app</button><a class="pill" href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</template>
+<template id="t-chai">
+  <p>Pull up a chair. I'm happy to talk about testing, MERN apps, or cricket. Send a note and we'll fix a time.</p>
+  <div class="row"><a class="pill solid" href="mailto:hemanthsambangi2901@gmail.com?subject=Chai%3F">Book a chai</a></div>
+</template>
+<template id="t-about">
+  <p>I'm Hemanth, from Bobbili in Andhra Pradesh. I studied in Visakhapatnam and now build software for a living. I like clean code, solid tests and interfaces people can use without a manual.</p>
+</template>
 
 <script>
-document.documentElement.classList.add('js');
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a,v));
+const progress = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
+const visible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* room chapters: title, caption, button, panel */
+const CH = [
+  ['resume','Resume','The portrait on the wall. Step through it to see where I stand.','Step through'],
+  ['projects','Projects','Things I built, running on the laptop.','Look closer'],
+  ['experience','Experience','The little globe: one job and two virtual internships.','Spin it'],
+  ['skills','Skills','Everything on the shelf, sorted.','Browse the shelf'],
+  ['education','Education','Four years in Visakhapatnam, bound in one book.','Open the book'],
+  ['awards','Awards','Small ones, but each has a story.','Pick one up'],
+  ['contact','Contact','Write me a letter on the typewriter.','Start typing'],
+  ['chai','Meet','Two cups of chai and a chessboard. Sit down.','Take the chair'],
+  ['about','About','The window looks out on the night. So who sits here?','Who lives here?']
+];
 
-const run = document.getElementById('run');
-run.innerHTML += run.innerHTML;
+/* panel */
+const panel = $('#panel'); let typeOnPaper = () => {}, draft = '';
+function open(id){
+  const c = CH.find(c => c[0] === id);
+  $('#p-title').textContent = c[1];
+  $('#p-body').replaceChildren($('#t-'+id).content.cloneNode(true));
+  if (id === 'contact'){
+    const t = $('#letter'); t.value = draft;
+    t.oninput = () => { draft = t.value; typeOnPaper(draft); };
+    $('#send').onclick = () => location.href = 'mailto:hemanthsambangi2901@gmail.com?subject=Hello%20Hemanth&body=' + encodeURIComponent(draft);
+  }
+  panel.showModal();
+}
+panel.querySelector('.x').onclick = () => panel.close();
+panel.onclick = e => { if (e.target === panel) panel.close(); };
 
-const tick = () => document.getElementById('clock').textContent =
-  new Date().toLocaleTimeString('en-IN', {timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit'});
-tick(); setInterval(tick, 15000);
+const room = $('#room');
+/* step 0 is the whole room, 1..9 are the chapters */
+function go(i){
+  if (document.documentElement.classList.contains('noroom')) return i ? open(CH[i-1][0]) : room.scrollIntoView();
+  scrollTo({top: room.offsetTop + (room.offsetHeight - innerHeight) * i / CH.length, behavior: still ? 'auto' : 'smooth'});
+}
+addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'), o = e.target.closest('[data-open]');
+  if (g) go(+g.dataset.go);
+  if (o) open(o.dataset.open);
+});
+CH.forEach((c,i) => $('#index').insertAdjacentHTML('beforeend', `<button data-go="${i+1}"><small>0${i+1}</small>${c[1]}</button>`));
+CH.forEach(c => $('#spots').insertAdjacentHTML('beforeend', `<button class="spot" data-open="${c[0]}" hidden>${c[1]}</button>`));
 
+let step = -1;
+function chapter(){
+  const i = Math.round(progress(room) * CH.length);
+  if (i === step) return;
+  step = i;
+  const c = CH[i-1];
+  room.classList.toggle('close', !!c);
+  $('#r-title').textContent = c ? c[1] : 'Come in.';
+  if (c){ $('#r-cap').textContent = c[2]; $('#r-btn').textContent = c[3]; $('#r-btn').dataset.open = c[0]; $('#count').textContent = `0${i} / 0${CH.length}`; }
+  $$('nav button').forEach(b => b.classList.toggle('on', +b.dataset.go === i && visible(room)));
+}
+
+/* canvases */
 function fit(c){
   const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
   c.width = w*d; c.height = h*d;
   const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0);
-  return [x,w,h];
+  return {x,w,h};
 }
-const visible = c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const rand = (n,f) => Array.from({length:n}, f);
 
-// Name drawn from particles that move away from the pointer
-const nc = document.getElementById('name');
-let nx, nw, nh, dots = [], mouse = {x:-999, y:-999};
+/* hero: name in particles */
+const nc = $('#name'); let N, dots = [], mouse = {x:-999,y:-999};
 function buildName(){
-  [nx,nw,nh] = fit(nc);
-  const off = document.createElement('canvas'); off.width = nw; off.height = nh;
-  const o = off.getContext('2d'), word = 'HEMANTH.';
-  o.font = '800 100px "Plus Jakarta Sans", system-ui, sans-serif';
-  const size = Math.min(100 * nw * .9 / o.measureText(word).width, nh * .45);
-  o.font = `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  N = fit(nc);
+  const off = document.createElement('canvas'); off.width = N.w; off.height = N.h;
+  const o = off.getContext('2d'), word = 'HEMANTH.', font = s => `800 ${s}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  o.font = font(100);
+  o.font = font(Math.min(100*N.w*.92/o.measureText(word).width, N.h*.45));
   o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
-  o.fillText(word, nw/2, nh*.47);
-  const px = o.getImageData(0,0,nw,nh).data, gap = nw < 700 ? 3 : 4;
+  o.fillText(word, N.w/2, N.h*.47);
+  const px = o.getImageData(0,0,N.w,N.h).data, gap = 3;
   dots = [];
-  for (let y=0; y<nh; y+=gap) for (let x=0; x<nw; x+=gap)
-    if (px[(y*nw+x)*4+3] > 128)
-      dots.push({hx:x, hy:y, x:still?x:Math.random()*nw, y:still?y:Math.random()*nh, a:.55+Math.random()*.45});
+  for (let y=0; y<N.h; y+=gap) for (let x=0; x<N.w; x+=gap)
+    if (px[(y*N.w+x)*4+3] > 128 && Math.random() < .8)
+      dots.push({hx:x+Math.random()*2, hy:y+Math.random()*2, x:still?x:Math.random()*N.w, y:still?y:Math.random()*N.h, a:.25+Math.random()*.75});
 }
 function drawName(){
-  nx.clearRect(0,0,nw,nh);
+  N.x.clearRect(0,0,N.w,N.h);
   for (const p of dots){
     const dx = p.x-mouse.x, dy = p.y-mouse.y, d = Math.hypot(dx,dy);
-    if (d < 90 && d > 0){ p.x += dx/d*(90-d)*.18; p.y += dy/d*(90-d)*.18; }
-    p.x += (p.hx-p.x)*.07; p.y += (p.hy-p.y)*.07;
-    nx.fillStyle = `rgba(255,255,255,${p.a})`;
-    nx.fillRect(p.x,p.y,2.3,2.3);
+    if (d < 100 && d > 0){ p.x += dx/d*(100-d)*.18; p.y += dy/d*(100-d)*.18; }
+    p.x += (p.hx-p.x)*.06; p.y += (p.hy-p.y)*.06;
+    N.x.fillStyle = `rgba(235,238,255,${p.a})`;
+    N.x.fillRect(p.x,p.y,1.8,1.8);
   }
 }
 addEventListener('pointermove', e => { const r = nc.getBoundingClientRect(); mouse = {x:e.clientX-r.left, y:e.clientY-r.top}; });
 
-// Night skyline with twinkling windows
-const sc = document.getElementById('sky');
-let sx, sw, sh, stars = [], blocks = [];
-function buildSky(){
-  [sx,sw,sh] = fit(sc);
-  stars = Array.from({length:Math.round(sw/8)}, () => ({x:Math.random()*sw, y:Math.random()*sh*.7, r:Math.random()*1.3, t:Math.random()*6}));
-  blocks = [];
-  for (let row=0; row<3; row++)
-    for (let x=-20; x<sw;){
-      const w = 34+Math.random()*60, h = sh*(.1+Math.random()*.14) + (2-row)*sh*.08, lit = [];
-      for (let wy=12; wy<h-10; wy+=16) for (let wx=8; wx<w-8; wx+=13)
-        if (Math.random() < .16) lit.push({x:wx, y:wy, t:Math.random()*6});
-      blocks.push({x, w, h, row, lit});
-      x += w + 3;
-    }
+/* why me: earth from orbit and a constellation that appears as you scroll */
+let E, stars = [], lights = [];
+function buildEarth(){
+  E = fit($('#earth'));
+  stars = rand(Math.round(E.w*E.h/3500), () => [Math.random()*E.w, Math.random()*E.h*.75, Math.random()*1.4]);
+  lights = rand(90, () => [Math.random(), Math.random()**1.4, 3+Math.random()*26]);
+  layoutNodes();
 }
-function drawSky(t){
-  const g = sx.createLinearGradient(0,0,0,sh);
-  g.addColorStop(0,'#050816'); g.addColorStop(.65,'#14245a'); g.addColorStop(1,'#3a3560');
-  sx.fillStyle = g; sx.fillRect(0,0,sw,sh);
-  for (const s of stars){ sx.fillStyle = `rgba(255,255,255,${.35+.3*Math.sin(t/900+s.t)})`; sx.fillRect(s.x,s.y,s.r,s.r); }
-  for (const b of blocks){
-    sx.fillStyle = ['#152050','#0d1538','#070c24'][b.row];
-    sx.fillRect(b.x, sh-b.h, b.w, b.h);
-    for (const l of b.lit){ sx.fillStyle = `rgba(245,184,92,${.45+.35*Math.sin(t/1400+l.t*3)})`; sx.fillRect(b.x+l.x, sh-b.h+l.y, 5, 7); }
+function drawEarth(t){
+  const {x,w,h} = E;
+  x.fillStyle = '#02030a'; x.fillRect(0,0,w,h);
+  for (const [sx,sy,r] of stars){ x.fillStyle = `rgba(255,255,255,${.3+.3*Math.sin(t/800+sx)})`; x.fillRect(sx,sy,r,r); }
+  const R = w*1.5, cy = h*.7 + R;
+  const halo = x.createRadialGradient(w/2,cy,R-40,w/2,cy,R+40);
+  halo.addColorStop(.4,'#0000'); halo.addColorStop(.52,'#3f7be8aa'); halo.addColorStop(1,'#0000');
+  x.fillStyle = halo; x.fillRect(0,h*.55,w,h*.45);
+  x.save(); x.beginPath(); x.arc(w/2,cy,R,0,7); x.clip();
+  const g = x.createLinearGradient(0,h*.7,0,h); g.addColorStop(0,'#14306b'); g.addColorStop(1,'#040b22');
+  x.fillStyle = g; x.fillRect(0,h*.6,w,h*.4);
+  lights.forEach(([lx,ly,n],i) => {
+    const px = ((lx*w*1.3 + t*.006) % (w*1.3)) - w*.15, py = h*.72 + ly*h*.3;
+    x.fillStyle = '#ffd49a';
+    for (let k=0;k<n;k++) x.fillRect(px+Math.sin(k*9+i)*k*1.6, py+Math.cos(k*5+i)*k*.6, 1.4, 1.4);
+  });
+  x.restore();
+}
+const nodes = $$('.node'); let points = [];
+function layoutNodes(){
+  const w = E.w, h = E.h, narrow = w < 900;
+  points = nodes.map((n,i) => {
+    const p = narrow ? [w*(.1 + (i%2)*.42), h*(.27 + i*.11)] : [w*n.dataset.x, h*n.dataset.y];
+    n.style.left = p[0]+'px'; n.style.top = p[1]+'px';
+    return p;
+  });
+}
+function constellation(){
+  const shown = still ? 5 : Math.ceil(clamp(progress($('#why'))/.8)*5 + .01);
+  nodes.forEach((n,i) => n.classList.toggle('on', i < shown));
+  $('#lines polyline').setAttribute('points', points.slice(0,shown).join(' '));
+}
+
+/* story: dawn to night over a city, headline changes with scroll */
+const STORY = [
+  ['I build software<br>that holds up','Test automation, API policies and full-stack apps.'],
+  ['From<br>Bobbili',"I'm Hemanth, from Bobbili in Andhra Pradesh. I studied in Visakhapatnam."],
+  ['By day, I test<br>API platforms','Software Engineer at UnifyApps, working on API Manager.'],
+  ['By night,<br>I build apps','A job portal, a learning platform, an expense splitter.']
+];
+const PAL = [['#0b1a4a','#3f6fb8','#9fc3e8'],['#101a4f','#5a4a86','#e8996a'],['#3b79c9','#8fbbe8','#ffd9a0'],['#03040f','#0d1440','#2c2a5c']];
+let S, C, part = -1;
+function skyline(B){
+  const blocks = [];
+  for (let row=0; row<3; row++) for (let x=-20; x<B.w;){
+    const w = 36+Math.random()*64, h = B.h*(.07+Math.random()*.13) + (2-row)*B.h*.08, lit = [];
+    for (let wy=12; wy<h-10; wy+=18) for (let wx=8; wx<w-10; wx+=15) if (Math.random()<.2) lit.push([wx,wy,Math.random()*6]);
+    blocks.push({x,w,h,row,lit}); x += w+3;
+  }
+  B.blocks = blocks; B.stars = rand(Math.round(B.w/7), () => [Math.random()*B.w, Math.random()*B.h*.65, Math.random()*1.4]);
+  return B;
+}
+function drawCity(B,pal,night,t,shift){
+  const {x,w,h} = B, g = x.createLinearGradient(0,0,0,h);
+  pal.forEach((c,i) => g.addColorStop(i/2,c)); x.fillStyle = g; x.fillRect(0,0,w,h);
+  for (const [sx,sy,r] of B.stars){ x.fillStyle = `rgba(255,255,255,${night*(.45+.3*Math.sin(t/900+sx))})`; x.fillRect(sx,sy,r,r); }
+  for (const b of B.blocks){
+    const y = h - b.h + shift*(b.row+1)*14;
+    x.fillStyle = ['#1a2455','#101840','#080d28'][b.row]; x.fillRect(b.x,y,b.w,b.h+60);
+    for (const [wx,wy,p] of b.lit){ x.fillStyle = `rgba(255,190,100,${(.15+night*.6)*(.7+.3*Math.sin(t/1500+p*3))})`; x.fillRect(b.x+wx,y+wy,6,8); }
+  }
+}
+const mix = (a,b,k) => '#' + [1,3,5].map(i => Math.round(parseInt(a.slice(i,i+2),16)*(1-k) + parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function drawStory(t){
+  const p = progress($('#story'))*3, i = Math.min(2,Math.floor(p)), k = p-i;
+  drawCity(S, PAL[i].map((c,j) => mix(c,PAL[i+1][j],k)), [.6,.5,0,1][i]*(1-k)+[.5,0,1,1][i]*k, t, 1-p/3);
+  const n = Math.round(p);
+  if (n !== part){
+    part = n; const els = [$('#s-title'),$('#s-cap')];
+    els.forEach(e => e.classList.add('fade'));
+    setTimeout(() => { els[0].innerHTML = STORY[part][0]; els[1].textContent = STORY[part][1]; els.forEach(e => e.classList.remove('fade')); }, still?0:200);
   }
 }
 
-function build(){ buildName(); buildSky(); if (still){ drawName(); drawSky(0); } }
-function loop(t){ if (visible(nc)) drawName(); if (visible(sc)) drawSky(t); requestAnimationFrame(loop); }
-document.fonts.ready.then(() => { build(); if (!still) requestAnimationFrame(loop); });
-let width = innerWidth, timer;
-addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(timer); timer = setTimeout(build, 200); });
+/* bento extras */
+$('#tick').innerHTML += $('#tick').innerHTML;
+const squares = $('#squares'); let pawn = 0;
+for (let i=0;i<7;i++){ const b = document.createElement('button'); b.setAttribute('aria-label','Square '+(i+1)); b.onclick = () => { if (i === pawn+1) pawn = i; else if (i === 0) pawn = 0; drawPawn(); }; squares.append(b); }
+function drawPawn(){ [...squares.children].forEach((b,i) => b.textContent = i === pawn ? (pawn === 6 ? '♛' : '♟') : ''); }
+drawPawn();
+const tickClock = () => $('#clock').textContent = new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}) + ' in India';
+tickClock(); setInterval(tickClock, 15000);
+
+function build(){ buildName(); buildEarth(); S = skyline(fit($('#sky'))); C = skyline(fit($('#city'))); part = -1; }
+function loop(t){
+  if (visible(nc)) drawName();
+  if (visible($('#why'))){ drawEarth(still?0:t); constellation(); }
+  if (visible($('#story'))) drawStory(still?0:t);
+  if (visible($('#talk'))) drawCity(C, PAL[3], 1, still?0:t, 0);
+  chapter();
+  requestAnimationFrame(loop);
+}
+document.fonts.ready.then(() => { build(); requestAnimationFrame(loop); });
+let lastW = innerWidth, timer;
+addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth !== lastW){ lastW = innerWidth; build(); } }, 200); });
 </script>
+
+<script type="module">
+/* the 3D room, built from simple shapes */
+const canvas = document.getElementById('three');
+try {
+const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#070a1c'); scene.fog = new THREE.Fog('#070a1c',16,32);
+const camera = new THREE.PerspectiveCamera(45,1,.1,50);
+
+const mats = {};
+const mat = (c,o={}) => mats[c+JSON.stringify(o)] ||= new THREE.MeshStandardMaterial({color:c,roughness:.65,...o});
+function add(geo,m,x,y,z,parent=scene){ const mesh = new THREE.Mesh(geo,m); mesh.position.set(x,y,z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh; }
+const box = (w,h,d,c,x,y,z,p,o) => add(new THREE.BoxGeometry(w,h,d), mat(c,o), x,y,z,p);
+const cyl = (rt,rb,h,c,x,y,z,p,o) => add(new THREE.CylinderGeometry(rt,rb,h,32), mat(c,o), x,y,z,p);
+const ball = (r,c,x,y,z,p,o) => add(new THREE.SphereGeometry(r,32,20), mat(c,o), x,y,z,p);
+const gold = {metalness:.85,roughness:.28};
+function tex(w,h,draw){
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'),w,h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const plane = (w,h,t,x,y,z,p=scene) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:t})); m.position.set(x,y,z); p.add(m); return m; };
+
+/* shell */
+box(14,.1,10,'#2a1710',0,-.05,1);
+box(14,6,.1,'#1b1f42',0,3,-1.9);
+box(.1,6,10,'#161a38',-5,3,1); box(.1,6,10,'#161a38',5,3,1);
+['#7c2430','#22336e','#b98a50','#22336e','#7c2430'].forEach((c,i) => box(3.6,.012,.34,c,.2,.008+i*.0005,.85+i*.35));
+
+/* desk */
+box(4.4,.1,1.3,'#7a4a24',0,.97,-.25,scene,{roughness:.4});
+for (const x of [-2.05,2.05]) for (const z of [-.8,.3]) box(.12,.92,.12,'#4a2b14',x,.46,z);
+box(4.1,.22,.05,'#5b351a',0,.8,-.82);
+
+/* portrait */
+box(1.1,1.35,.08,'#b9873f',0,2.35,-1.83,scene,gold);
+const face = plane(.92,1.17, tex(460,585,(x,w,h) => { x.fillStyle='#2b3157'; x.fillRect(0,0,w,h); x.fillStyle='#e9c983'; x.font='800 170px sans-serif'; x.textAlign='center'; x.fillText('HS',w/2,h/2+60); }), 0,2.35,-1.785);
+new THREE.TextureLoader().load('https://raw.githubusercontent.com/HemanthSambangi2901/My_Portfolio/HEAD/assets/photo.jpeg', t => {
+  t.colorSpace = THREE.SRGBColorSpace;
+  const a = t.image.width / t.image.height, want = .92/1.17;
+  if (a > want){ t.repeat.x = want/a; t.offset.x = (1-t.repeat.x)/2; } else { t.repeat.y = a/want; t.offset.y = 1-t.repeat.y; }
+  face.material.map = t; face.material.color.set('#d8d0c8'); face.material.needsUpdate = true;
+});
+
+/* laptop */
+const lap = new THREE.Group(); lap.position.set(1.55,1.02,-.2); lap.rotation.y = -.25; scene.add(lap);
+box(.8,.035,.52,'#9aa0ad',0,.02,0,lap,{metalness:.7,roughness:.35}); box(.68,.006,.28,'#20222c',0,.04,-.07,lap);
+const lid = new THREE.Group(); lid.position.set(0,.04,-.26); lid.rotation.x = -.18; lap.add(lid);
+box(.8,.54,.025,'#9aa0ad',0,.27,0,lid,{metalness:.7,roughness:.35});
+plane(.74,.47, tex(740,470,(x,w,h) => {
+  x.fillStyle='#f5b85c'; x.fillRect(0,0,w,h); x.fillStyle='#10163a'; x.font='800 96px sans-serif'; x.fillText('Splitly',50,170);
+  x.font='600 34px sans-serif'; x.fillText('Split bills. Settle up.',54,230);
+  ['Job Portal','LMS','Serverless'].forEach((s,i) => { x.fillStyle='#10163a'; x.fillRect(50+i*220,310,200,90); x.fillStyle='#fff'; x.font='600 28px sans-serif'; x.fillText(s,66+i*220,366); });
+}), 0,.27,.015,lid);
+
+/* globe */
+cyl(.13,.16,.05,'#c79a45',.8,1.045,-.3,scene,gold); cyl(.02,.02,.16,'#c79a45',.8,1.14,-.3,scene,gold);
+const globe = ball(.2,'#fff',.8,1.4,-.3,scene,{map:tex(1024,512,(x,w,h) => {
+  x.fillStyle='#1d3f96'; x.fillRect(0,0,w,h); x.fillStyle='#8fc7ff';
+  for (let i=0;i<70;i++){ const cx=Math.random()*w, cy=80+Math.random()*(h-160); for (let k=0;k<60;k++) x.fillRect(cx+(Math.random()-.5)*90, cy+(Math.random()-.5)*60, 5, 5); }
+}),roughness:.3});
+add(new THREE.TorusGeometry(.23,.012,8,48,Math.PI*1.2), mat('#c79a45',gold), .8,1.4,-.3).rotation.z = -.9;
+
+/* education book */
+box(.56,.09,.42,'#7e1d1d',.1,1.065,.1).rotation.y = .12;
+box(.53,.06,.39,'#efe4c8',.11,1.065,.115).rotation.y = .12;
+box(.56,.012,.42,'#7e1d1d',.1,1.115,.1).rotation.y = .12;
+
+/* trophies */
+[[-.95,'#cfd8e8'],[-.65,'#e3b04b'],[-.35,'#c0392b']].forEach(([x,c],i) => {
+  box(.18,.07,.14,'#1a1414',x,1.055,-.45);
+  if (i===0) box(.13,.3,.025,c,x,1.24,-.45,scene,{metalness:.3,roughness:.1,transparent:true,opacity:.75});
+  if (i===1){ cyl(.09,.03,.14,c,x,1.24,-.45,scene,gold); cyl(.015,.015,.09,c,x,1.13,-.45,scene,gold); }
+  if (i===2) ball(.085,c,x,1.18,-.45,scene,{roughness:.3});
+});
+
+/* typewriter */
+const tw = new THREE.Group(); tw.position.set(-1.55,1.02,-.05); tw.rotation.y = .2; scene.add(tw);
+box(.66,.1,.46,'#c6392c',0,.05,0,tw,{roughness:.35}); box(.66,.17,.2,'#c6392c',0,.13,-.14,tw,{roughness:.35});
+for (let r=0;r<3;r++) for (let k=0;k<9-r%2;k++) cyl(.024,.024,.025,'#f0d49a',-.24+k*.06+(r%2)*.03,.115,.02+r*.07,tw);
+cyl(.045,.045,.76,'#14141a',0,.24,-.17,tw).rotation.z = Math.PI/2;
+const paperCanvas = document.createElement('canvas'); paperCanvas.width = 420; paperCanvas.height = 300;
+const paperTex = new THREE.CanvasTexture(paperCanvas); paperTex.colorSpace = THREE.SRGBColorSpace;
+plane(.42,.3,paperTex,0,.4,-.19,tw);
+typeOnPaper = text => {
+  const x = paperCanvas.getContext('2d'); x.fillStyle = '#f6ecd2'; x.fillRect(0,0,420,300);
+  x.fillStyle = '#231a0c'; x.font = '26px ui-monospace, monospace';
+  const lines = (text || 'Dear Hemanth,').match(/.{1,24}/g) || [];
+  lines.slice(-7).forEach((l,i) => x.fillText(l,24,46+i*36));
+  paperTex.needsUpdate = true;
+};
+typeOnPaper('');
+
+/* lamp */
+cyl(.16,.18,.05,'#e0a93c',-2,1.045,-.45,scene,gold);
+box(.035,.6,.035,'#c79a45',-1.94,1.34,-.45,scene,gold).rotation.z = -.22;
+box(.035,.45,.035,'#c79a45',-1.79,1.78,-.45,scene,gold).rotation.z = -.95;
+const shade = cyl(.08,.2,.22,'#e58f2e',-1.58,1.88,-.45,scene,{emissive:'#7a3c08'}); shade.rotation.z = .6;
+
+/* bookshelf */
+const shelf = new THREE.Group(); shelf.position.set(-3.45,0,-1.6); scene.add(shelf);
+box(1.9,3,.08,'#2b170b',0,1.5,-.2,shelf);
+for (const x of [-.95,.95]) box(.09,3,.48,'#4a2b14',x,1.5,0,shelf);
+const spines = ['#8d2f2f','#2f5d8d','#c28a35','#3d7a52','#6b3f7a','#d9c7a0','#a34b23'];
+for (let row=0; row<5; row++){
+  const y = .18 + row*.58;
+  box(1.9,.06,.48,'#4a2b14',0,y,0,shelf);
+  for (let x=-.86; x<.82;){ const w=.05+Math.random()*.07, h=.28+Math.random()*.18; box(w,h,.3,spines[Math.random()*spines.length|0],x+w/2,y+.03+h/2,0,shelf); x+=w+.006; if (Math.random()<.07) x+=.14; }
+}
+
+/* window with a night city */
+box(1.7,1.9,.08,'#4a2b14',3.3,2.05,-1.83);
+plane(1.52,1.72, tex(760,860,(x,w,h) => {
+  const g = x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#0a1030'); g.addColorStop(1,'#33346a'); x.fillStyle=g; x.fillRect(0,0,w,h);
+  x.fillStyle='#f4eed8'; x.beginPath(); x.arc(590,140,46,0,7); x.fill();
+  for (let i=0;i<18;i++){ const bx=i*46-20, bh=180+Math.random()*330; x.fillStyle=i%2?'#0b1136':'#131b4a'; x.fillRect(bx,h-bh,58,bh); x.fillStyle='#ffc26a'; for (let y=h-bh+16;y<h-10;y+=30) for (let k=8;k<46;k+=18) if (Math.random()<.22) x.fillRect(bx+k,y,9,13); }
+}), 3.3,2.05,-1.785);
+box(.05,1.72,.03,'#4a2b14',3.3,2.05,-1.76); box(1.52,.05,.03,'#4a2b14',3.3,2.05,-1.76);
+
+/* chess table with chai, and two chairs */
+box(.95,.06,.95,'#3f2413',1.25,.52,1.35);
+for (const x of [-.38,.38]) for (const z of [-.38,.38]) cyl(.035,.025,.5,'#2c190d',1.25+x,.25,1.35+z);
+for (let i=0;i<8;i++) for (let j=0;j<8;j++) box(.074,.012,.074,(i+j)%2?'#5b351a':'#ead9b0',1.25-.259+i*.074,.556,1.35-.259+j*.074);
+for (const [j,c] of [[0,'#efe6d2'],[1,'#efe6d2'],[6,'#24140d'],[7,'#24140d']]) for (let i=0;i<8;i++){
+  const x=1.25-.259+i*.074, z=1.35-.259+j*.074, tall = (j===0||j===7) ? .085 : .05;
+  cyl(.012,.024,tall,c,x,.562+tall/2,z); ball(.017,c,x,.566+tall,z);
+}
+const steam = [];
+for (const [x,z] of [[.86,1.72],[1.64,.98]]){
+  cyl(.075,.075,.012,'#eee6da',x,.56,z); cyl(.05,.035,.09,'#c9722c',x,.61,z,scene,{roughness:.2,transparent:true,opacity:.9});
+  for (let i=0;i<5;i++){ const s = new THREE.Mesh(new THREE.SphereGeometry(.018,8,8), new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false})); scene.add(s); steam.push({s,x,z,o:i/5}); }
+}
+for (const [x,turn] of [[.15,Math.PI/2],[2.35,-Math.PI/2]]){
+  const ch = new THREE.Group(); ch.position.set(x,0,1.35); ch.rotation.y = turn; scene.add(ch);
+  box(.62,.09,.6,'#c28a35',0,.45,0,ch); box(.62,.62,.07,'#4a2b14',0,.82,-.3,ch);
+  for (const a of [-.29,.29]){ for (const b of [-.27,.27]) box(.06,.45,.06,'#2c190d',a,.22,b,ch); box(.06,.05,.62,'#4a2b14',a*1.1,.66,0,ch); }
+}
+
+/* plant and kite */
+cyl(.2,.15,.34,'#9a4f2c',2.45,.17,-1.45);
+for (let i=0;i<26;i++){ const l = ball(.13,i%2?'#2f6b3a':'#3f8a48',2.45+Math.sin(i*2.4)*.22,.5+i*.03,-1.45+Math.cos(i*2.4)*.18); l.scale.set(1,.22,.6); l.rotation.set(Math.sin(i),i,Math.cos(i)*.6); }
+box(.34,.34,.015,'#a83a30',1.35,2.85,-1.82).rotation.z = Math.PI/4;
+
+/* light */
+scene.add(new THREE.HemisphereLight('#8d9bff','#2a160c',.75));
+const lampLight = new THREE.SpotLight('#ffcf8a',26,9,.95,.6,1.3); lampLight.position.set(-1.5,2.2,.1); lampLight.target.position.set(-.3,.9,0); lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024,1024); lampLight.shadow.bias = -.002; scene.add(lampLight, lampLight.target);
+const fill = new THREE.DirectionalLight('#b9c4ff',.7); fill.position.set(2,4,5); scene.add(fill);
+const shelfLight = new THREE.PointLight('#ffd9a0',7,4.5); shelfLight.position.set(-2.6,2.2,.1); scene.add(shelfLight);
+const warm = new THREE.PointLight('#ff9d4d',5,5); warm.position.set(1.4,1.9,1.4); scene.add(warm);
+
+/* camera stops: [look at], distance, height offset, side offset */
+const STOPS = [
+  [[0,1.6,-.3], 5.4, .85, 0],
+  [[0,2.3,-1.8], 2.7, .05, .35],
+  [[1.55,1.25,-.2], 1.6, .45, -.3],
+  [[.8,1.33,-.3], 1.4, .35, .3],
+  [[-3.3,1.55,-1.6], 3.3, .3, .9],
+  [[.1,1.1,.1], 1.35, .95, .25],
+  [[-.65,1.18,-.45], 1.5, .4, 0],
+  [[-1.55,1.25,-.1], 1.5, .55, .25],
+  [[1.25,.62,1.35], 1.75, 1.2, -.5],
+  [[3.2,2.0,-1.8], 3.0, .05, -.8]
+];
+/* spot positions, in chapter order */
+const SPOTS = [[0,1.68,-1.75],[1.55,1.62,-.4],[.8,1.66,-.3],[-3.3,2.55,-1.35],[.1,1.2,.15],[-.65,1.42,-.45],[-1.55,1.6,-.2],[1.25,.72,1.35],[3.2,2.6,-1.75]];
+const spotEls = [...document.querySelectorAll('.spot')];
+const pos = new THREE.Vector3(), look = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), v = new THREE.Vector3();
+let w = 0, h = 0, first = true, pointer = 0;
+addEventListener('pointermove', e => pointer = e.clientX/innerWidth - .5);
+
+function stop(i, outPos, outLook){
+  const [t,d,up,side] = STOPS[i], far = Math.min(2.1, Math.max(1, 1.35/camera.aspect));
+  outLook.set(...t);
+  outPos.set(t[0]+side*far, t[1]+up*far, t[2]+d*(i ? Math.min(far,1.9) : far));
+}
+function frame(time){
+  requestAnimationFrame(frame);
+  if (!visible(room)) return;
+  if (canvas.clientWidth !== w || canvas.clientHeight !== h){
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  const p = progress(room)*(STOPS.length-1), i = Math.min(STOPS.length-2, Math.floor(p));
+  const k = THREE.MathUtils.smoothstep(p-i, .15, .85);
+  const A = new THREE.Vector3(), B = new THREE.Vector3();
+  stop(i,a,A); stop(i+1,b,B);
+  a.lerp(b,k); A.lerp(B,k); a.x += still ? 0 : pointer*.18;
+  const ease = first || still ? 1 : .09; first = false;
+  pos.lerp(a,ease); look.lerp(A,ease);
+  camera.position.copy(pos); camera.lookAt(look); camera.updateMatrixWorld();
+  if (!still){
+    globe.rotation.y = time/2500;
+    for (const s of steam){ const q = (time/2600+s.o)%1; s.s.position.set(s.x+Math.sin(q*7+s.o*9)*.025, .66+q*.36, s.z); s.s.material.opacity = .22*(1-q); }
+  }
+  SPOTS.forEach((s,n) => {
+    v.set(...s).project(camera);
+    const el = spotEls[n], on = p < .25 && Math.abs(v.x) < .94 && Math.abs(v.y) < .8;
+    el.hidden = !on;
+    if (on){ el.style.left = (v.x+1)/2*w+'px'; el.style.top = (1-v.y)/2*h+'px'; }
+  });
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+
+/* click an object in the room to open it */
+const ray = new THREE.Raycaster();
+canvas.addEventListener('click', e => {
+  const r = canvas.getBoundingClientRect();
+  ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1, y:1-(e.clientY-r.top)/r.height*2}, camera);
+  const hit = ray.intersectObjects(scene.children,true)[0];
+  if (!hit) return;
+  let best = -1, dist = .55;
+  SPOTS.forEach((s,n) => { const d = hit.point.distanceTo(v.set(...s)); if (d < dist){ dist = d; best = n; } });
+  if (best >= 0) open(CH[best][0]);
+});
+} catch (err) {
+  console.warn('3D room unavailable:', err.message);
+  document.documentElement.classList.add('noroom');
+}
+</script>
+<noscript><style>#why,#story,#room{display:none}</style></noscript>
 </body>
 </html>
