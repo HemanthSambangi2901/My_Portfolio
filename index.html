@@ -123,7 +123,6 @@ dialog .row{justify-content:flex-start;margin-top:24px}
 dialog img{width:120px;height:120px;object-fit:cover;border-radius:18px;float:left;margin:0 18px 8px 0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tags span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
-textarea{width:100%;min-height:130px;background:var(--cream);color:#231a0c;font:16px/1.6 ui-monospace,monospace;border:0;border-radius:8px;padding:16px;margin-top:14px}
 
 
 .tools{display:flex;align-items:center;gap:14px}
@@ -148,6 +147,29 @@ textarea{width:100%;min-height:130px;background:var(--cream);color:#231a0c;font:
 .slide p{color:var(--mute);font-size:18px}
 .slide .row{justify-content:flex-start;margin-top:28px}
 #me{position:absolute;right:13%;top:52%;translate:0 -50%;width:min(250px,22vw);aspect-ratio:1;object-fit:cover;border-radius:50%;transition:opacity .5s;background:#2a2014}
+
+
+#desk{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#05081a}
+#desk[open]{display:flex;flex-direction:column;animation:deskin .6s ease-out}
+@keyframes deskin{from{opacity:0;transform:scale(1.08)}}
+.scene{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  background:radial-gradient(ellipse 45% 34% at 4% 74%,#fff3b0cc,transparent 70%),linear-gradient(transparent 58%,#05081a 58%) top/100% 100%,repeating-linear-gradient(94deg,#2a2d45 0 3%,#4a4d6b 6%,#2f3249 9%,#3b3e5a 13%,#2a2d45 17%)}
+.scene::before{content:"";position:absolute;left:0;right:0;top:58%;bottom:0;background:radial-gradient(ellipse 50% 90% at 10% 20%,#ffe39a99,transparent 70%),repeating-linear-gradient(178deg,#0000 0 9px,#0000001c 10px 13px),linear-gradient(#e0903a,#8a4617 60%,#3a1c0c)}
+.sheet{position:relative;z-index:1;width:min(640px,88%);height:min(420px,72%);margin-bottom:-6px;background:#f0d5ad;color:#1f160c;border-radius:3px 3px 0 0;box-shadow:0 -6px 40px #0007;overflow:hidden;display:flex;flex-direction:column}
+#paper{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(15px,1.7vw,20px)/1.8 ui-monospace,"Courier New",monospace;padding:clamp(20px,4vw,52px) clamp(22px,6vw,76px);color:#1f160c}
+#paper::after{content:"";display:inline-block;width:2px;height:1.1em;background:#1f160c;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.roller{position:relative;z-index:2;width:min(900px,96%);height:56px;border-radius:14px;background:linear-gradient(#4a3520,#0b0b12 45%,#000);box-shadow:0 10px 24px #000a}
+.body{position:relative;z-index:2;width:min(760px,86%);height:64px;background:linear-gradient(#ff6a3a,#a5231a 35%,#4a0f10);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+#letterform{position:relative;z-index:3;background:linear-gradient(#05081ae6,#05081a);padding:14px 20px 26px;min-height:190px}
+.step{width:min(720px,100%);margin:0 auto}
+.step label,.step .q{display:block;font-size:22px;font-weight:600;margin-bottom:10px}
+.step small{font:13px ui-monospace,monospace;color:var(--mute);margin-right:12px}
+.step input,.step textarea{width:100%;min-height:0;margin:0;background:#0a0f28;color:var(--text);border:2px solid var(--line2);border-radius:14px;padding:12px 18px;font-family:inherit;font-size:17px;line-height:1.5;resize:none}
+.step .row{justify-content:flex-start;margin-top:0}
+.deskbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;width:100%;margin-top:14px}
+.deskbar div{display:flex;gap:10px}
+@media(max-height:620px){.roller{height:30px}.body{height:26px}#letterform{min-height:0}}
 
 @media(max-width:900px){
  .slide{top:auto;bottom:40px;translate:none}
@@ -266,6 +288,19 @@ textarea{width:100%;min-height:130px;background:var(--cream);color:#231a0c;font:
 <footer><span>Designed and built by Hemanth Sambangi</span><a href="#hero">Back to top ↑</a></footer>
 
 <div id="portal" aria-hidden="true"></div>
+<dialog id="desk" class="night" aria-label="Write a letter to Hemanth">
+  <div class="scene">
+    <div class="sheet"><div id="paper" aria-live="polite"></div></div>
+    <div class="roller"></div><div class="body"></div>
+  </div>
+  <form id="letterform" novalidate>
+    <div class="step" id="step"></div>
+    <div class="step deskbar">
+      <button type="button" class="pill" id="leave">Leave the desk</button>
+      <div><button type="button" class="pill" id="back" aria-label="Previous step">←</button><button type="submit" class="pill solid" id="next">Next</button></div>
+    </div>
+  </form>
+</dialog>
 <dialog id="panel" aria-labelledby="p-title"><button class="x" aria-label="Close">×</button><h4 id="p-title"></h4><div id="p-body"></div></dialog>
 
 <template id="t-resume">
@@ -300,11 +335,6 @@ textarea{width:100%;min-height:130px;background:var(--cream);color:#231a0c;font:
   <h5>Full-Stack Web Development Bootcamp</h5><p>Udemy.</p>
   <h5>Opening batsman</h5><p>Played for the CSE department in the GPL cricket tournament two years running.</p>
 </template>
-<template id="t-contact">
-  <p>Write me a letter. The typewriter on the desk types what you type.</p>
-  <label class="sr" for="letter">Your message</label><textarea id="letter" placeholder="Dear Hemanth,"></textarea>
-  <div class="row"><button class="pill solid" id="send">Open in your email app</button><a class="pill" href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-</template>
 <template id="t-chai">
   <p>Pull up a chair. I'm happy to talk about testing, MERN apps, or cricket. Send a note and we'll fix a time.</p>
   <div class="row"><a class="pill solid" href="mailto:hemanthsambangi2901@gmail.com?subject=Chai%3F">Book a chai</a></div>
@@ -321,49 +351,70 @@ const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a,v));
 const progress = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
 const visible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
-/* sound is made in the browser: moving air, a few soft chimes, a whoosh and ticks */
+/* sound is made in the browser: a low, steady hush with crickets at night and birds by day */
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k,v) => { try { localStorage.setItem(k,v); } catch {} } };
 const audio = (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
-  let ctx, out, noise, on = !!AC && store.get('sound') !== 'off';
+  let ctx, out, noise, low, mid, on = !!AC && store.get('sound') !== 'off';
+  const isDay = () => document.documentElement.classList.contains('day');
   function source(){ const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; return s; }
-  function lfo(rate, depth, param){ const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(param); o.start(); }
-  function breeze(freq, q, level, rate, pan){
-    const s = source(), f = ctx.createBiquadFilter(), g = ctx.createGain(), p = ctx.createStereoPanner();
-    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = level; p.pan.value = pan;
-    s.connect(f).connect(g).connect(p).connect(out);
-    lfo(rate, freq*.45, f.frequency); lfo(rate*.63, level*.7, g.gain); lfo(rate*.4, .4, p.pan);
-    s.start(0, Math.random()*3);
+  /* one layer of air: filtered noise whose volume swells very slowly */
+  function air(type, freq, q, rate){
+    const s = source(), f = ctx.createBiquadFilter(), g = ctx.createGain(), o = ctx.createOscillator(), depth = ctx.createGain();
+    f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = 0; o.frequency.value = rate;
+    s.connect(f).connect(g).connect(out); o.connect(depth).connect(g.gain); o.start(); s.start(0, Math.random()*3);
+    return (hz, level) => { f.frequency.setTargetAtTime(hz, ctx.currentTime, .6); g.gain.setTargetAtTime(level, ctx.currentTime, .6); depth.gain.setTargetAtTime(level*.3, ctx.currentTime, .6); };
   }
-  function tone(freq, level, length, pan = 0){
-    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner();
-    o.frequency.value = freq; p.pan.value = pan;
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(level, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+length);
-    o.connect(g).connect(p).connect(out); o.start(t); o.stop(t+length+.05);
+  function scene(){ if (!ctx) return; const day = isDay(); low(day ? 240 : 170, day ? .17 : .26); mid(420, day ? .012 : .028); }
+  function tone(from, to, level, length, {at = 0, rise = .01, pan = 0} = {}){
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner();
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t+rise+length); p.pan.value = pan;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(level, t+rise); g.gain.exponentialRampToValueAtTime(.0001, t+rise+length);
+    o.connect(g).connect(p).connect(out); o.start(t); o.stop(t+rise+length+.05);
   }
+  function crickets(){
+    const f = 4100+Math.random()*500, pan = Math.random()*1.6-.8, chirps = 3+(Math.random()*4|0);
+    for (let c=0;c<chirps;c++) for (let k=0;k<3;k++) tone(f, f*.99, .016, .02, {at:c*.24+k*.036, rise:.002, pan});
+  }
+  function bird(){
+    const f = 2300+Math.random()*1500, pan = Math.random()*1.6-.8, bend = Math.random() > .5 ? 1.3 : .75, notes = 2+(Math.random()*3|0);
+    for (let n=0;n<notes;n++) tone(f*(1+n*.04), f*bend, .026, .1, {at:n*.18, rise:.02, pan});
+  }
+  function life(){ setTimeout(() => { if (on && ctx.state === 'running' && !document.hidden) (isDay() ? bird : crickets)(); life(); }, 1500+Math.random()*3500); }
   function start(){
     if (ctx) return ctx.resume();
-    ctx = new AC(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = 0;
+    const limit = ctx.createDynamicsCompressor(); limit.threshold.value = -12; out.connect(limit).connect(ctx.destination);
     noise = ctx.createBuffer(1, ctx.sampleRate*4, ctx.sampleRate);
-    const d = noise.getChannelData(0); let last = 0;
-    for (let i=0;i<d.length;i++){ last = (last + .02*(Math.random()*2-1))/1.02; d[i] = last*3.5; }
-    breeze(340, .7, .2, .07, -.3); breeze(820, 1.3, .07, .11, .4);
-    out.gain.linearRampToValueAtTime(1, ctx.currentTime+2.5);
-    (function chime(){ setTimeout(() => { if (on && !document.hidden) tone([523.25,587.33,659.25,783.99,880][Math.random()*5|0], .018, 3.2, Math.random()*1.2-.6); chime(); }, 3500+Math.random()*6000); })();
+    const d = noise.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    low = air('lowpass', 170, .5, .09); mid = air('bandpass', 420, .6, .13);
+    scene(); life();
+    out.gain.linearRampToValueAtTime(1, ctx.currentTime+2.4);
   }
+  addEventListener('theme', scene);
   const ready = () => on && ctx && ctx.state === 'running';
   return {
     get on(){ return on; },
     wake(){ if (on) start(); },
     set(v){ on = v && !!AC; store.set('sound', on ? 'on' : 'off'); if (on) start(); else if (ctx) ctx.suspend(); },
-    tick(){ if (ready()) tone(1250, .025, .07); },
-    click(){ if (ready()){ tone(300, .08, .12); tone(900, .03, .09); } },
+    tick(){ if (ready()) tone(900, 700, .018, .05); },
+    bell(){ if (ready()){ tone(2093, 2089, .06, 1.3); tone(5290, 5285, .02, .5); } },
+    key(){
+      if (!ready()) return;
+      const t = ctx.currentTime, s = source(), f = ctx.createBiquadFilter(), g = ctx.createGain(), k = .85+Math.random()*.3;
+      f.type = 'bandpass'; f.Q.value = 2; f.frequency.setValueAtTime(2900*k, t); f.frequency.exponentialRampToValueAtTime(1500*k, t+.02);
+      g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.0001, t+.03);
+      s.connect(f).connect(g).connect(out); s.start(t, Math.random()*3); s.stop(t+.04);
+      tone(190*k, 120*k, .09, .04);
+    },
+    click(){ if (ready()){ tone(340, 190, .09, .06); tone(520, 380, .03, .04, {at:.06}); } },
     whoosh(){
       if (!ready()) return;
       const t = ctx.currentTime, s = source(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(180,t); f.frequency.exponentialRampToValueAtTime(2400,t+.5); f.frequency.exponentialRampToValueAtTime(300,t+1.1);
-      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.7,t+.45); g.gain.exponentialRampToValueAtTime(.0001,t+1.15);
-      s.connect(f).connect(g).connect(out); s.start(t); s.stop(t+1.2);
+      f.type = 'lowpass'; f.Q.value = .4; f.frequency.setValueAtTime(180,t); f.frequency.exponentialRampToValueAtTime(1100,t+1.2);
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.32,t+.55); g.gain.exponentialRampToValueAtTime(.0001,t+1.3);
+      s.connect(f).connect(g).connect(out); s.start(t); s.stop(t+1.35);
+      tone(98, 147, .06, .9, {rise:.5}); tone(196, 294, .025, .8, {at:.2, rise:.5});
     }
   };
 })();
@@ -435,18 +486,60 @@ const CH = [
 ];
 
 /* panel */
-const panel = $('#panel'); let typeOnPaper = () => {}, draft = '';
+const panel = $('#panel'); let typeOnPaper = () => {};
 function open(id){
+  if (id === 'contact') return openDesk();
   const c = CH.find(c => c[0] === id);
   $('#p-title').textContent = c[1];
   $('#p-body').replaceChildren($('#t-'+id).content.cloneNode(true));
-  if (id === 'contact'){
-    const t = $('#letter'); t.value = draft;
-    t.oninput = () => { draft = t.value; typeOnPaper(draft); };
-    $('#send').onclick = () => location.href = 'mailto:hemanthsambangi2901@gmail.com?subject=Hello%20Hemanth&body=' + encodeURIComponent(draft);
-  }
   panel.showModal();
 }
+
+/* the desk: four short steps, and the letter types itself as you answer */
+const desk = $('#desk'), TOPICS = [['A job opportunity','a job opportunity'],['A project','a project'],['Just saying hi','nothing in particular, just to say hi']];
+const mail = {topic:'', name:'', message:''}; let at = 0;
+const letterText = () => ['Dear Hemanth,', '',
+  ...(mail.topic ? [`I'd like to talk about ${mail.topic}.`] : []),
+  ...(mail.name ? [`My name is ${mail.name}.`] : []),
+  ...(mail.message ? ['', mail.message] : []),
+  ...(at === 3 ? ['', 'Warm regards,', mail.name] : [])].join('\n');
+function write(){ const paper = $('#paper'); paper.textContent = letterText(); paper.scrollTop = paper.scrollHeight; typeOnPaper(paper.textContent); }
+function showStep(n){
+  at = n;
+  const head = (q, tag = 'label') => `<${tag} class="q" ${tag === 'label' ? 'for="answer"' : ''}><small>${n+1} / 4</small>${q}</${tag}>`;
+  $('#step').innerHTML = [
+    head('What is it about?','div') + `<div class="row">${TOPICS.map((t,i) => `<button type="button" class="pill${mail.topic === t[1] ? ' solid' : ''}" data-topic="${i}">${t[0]}</button>`).join('')}</div>`,
+    head('Your name') + '<input id="answer" autocomplete="name" maxlength="60">',
+    head('What would you like to say?') + '<textarea id="answer" rows="2" maxlength="1200" placeholder="Type here. It appears on the paper."></textarea>',
+    head('Ready to send?','div') + '<div class="row"><button type="button" class="pill" id="copy">Copy the letter</button></div>'
+  ][n];
+  $('#back').hidden = n === 0;
+  $('#next').hidden = n === 0;
+  $('#next').textContent = n === 3 ? 'Send by email' : 'Next';
+  const field = $('#answer'), key = n === 1 ? 'name' : 'message';
+  if (field){
+    field.value = mail[key];
+    field.oninput = () => { mail[key] = field.value.trim() ? field.value : ''; audio.key(); write(); };
+    field.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#letterform').requestSubmit(); } };
+    field.focus();
+  } else $('#step button').focus();
+  write();
+}
+function openDesk(){ if (panel.open) panel.close(); if (!desk.open) desk.showModal(); showStep(at); audio.whoosh(); }
+$('#step').onclick = e => {
+  const t = e.target.closest('[data-topic]');
+  if (t){ mail.topic = TOPICS[t.dataset.topic][1]; showStep(1); }
+  if (e.target.id === 'copy') navigator.clipboard.writeText(letterText() + '\n\nTo: hemanthsambangi2901@gmail.com').then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Could not copy');
+};
+$('#letterform').onsubmit = e => {
+  e.preventDefault();
+  if ((at === 1 && !mail.name) || (at === 2 && !mail.message)) return $('#answer').focus();
+  if (at < 3) return showStep(at+1);
+  audio.bell();
+  location.href = 'mailto:hemanthsambangi2901@gmail.com?subject=' + encodeURIComponent('Hello from ' + mail.name.trim()) + '&body=' + encodeURIComponent(letterText());
+};
+$('#back').onclick = () => showStep(at-1);
+$('#leave').onclick = () => desk.close();
 panel.querySelector('.x').onclick = () => panel.close();
 panel.onclick = e => { if (e.target === panel) panel.close(); };
 
@@ -477,7 +570,8 @@ addEventListener('click', e => {
   const g = e.target.closest('[data-go]'), o = e.target.closest('[data-open]');
   if (g) go(g.dataset.go === 'about' ? 'about' : +g.dataset.go, e.clientX || undefined, e.clientY || undefined);
   const link = e.target.closest('a[href^="#"]');
-  if (link){ e.preventDefault(); const to = $(link.getAttribute('href')); travel(() => to.offsetTop, e.clientX || undefined, e.clientY || undefined); }
+  if (link && link.classList.contains('talk')){ e.preventDefault(); openDesk(); }
+  else if (link){ e.preventDefault(); const to = $(link.getAttribute('href')); travel(() => to.offsetTop, e.clientX || undefined, e.clientY || undefined); }
   if (o) open(o.dataset.open);
 });
 CH.forEach((c,i) => $('#index').insertAdjacentHTML('beforeend', `<button data-go="${i+1}"><small>0${i+1}</small>${c[1]}</button>`));
