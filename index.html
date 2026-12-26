@@ -1,441 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hemanth Kumar — Portfolio</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
-
-  <!-- Devicons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/loader.css" />
-  <link rel="stylesheet" href="css/navbar.css" />
-  <link rel="stylesheet" href="css/hero.css" />
-  <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="css/education-contact.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemanth Sambangi | Software Engineer</title>
+<meta name="description" content="Hemanth Sambangi, Software Engineer at UnifyApps. Java automation and full-stack web apps.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050816;--text:#fff;--mute:#a7adc4;--line:#ffffff1f;--card:#ffffff08;--accent:#f5b85c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:linear-gradient(#050816ee,#05081600)}
+.logo{font-weight:800;letter-spacing:.02em}
+nav{display:flex;gap:4px;border:1px solid var(--line);border-radius:99px;padding:4px;backdrop-filter:blur(10px);background:#05081699}
+nav a{padding:5px 14px;border-radius:99px;font-size:14px;color:#dfe2ee}
+nav a:hover{background:#ffffff14}
+.talk{font-weight:600;font-size:14px}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.95}
+h2{font-size:clamp(44px,9vw,112px);text-transform:uppercase;margin-bottom:36px}
+section{padding:110px 0;position:relative}
+.screen{min-height:100svh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero-foot{position:absolute;bottom:32px;left:0;right:0;text-align:center;color:var(--mute);padding:0 20px}
+.hero-foot b{display:block;color:var(--text);font-size:clamp(18px,2.6vw,26px)}
+.sky h2{position:relative;padding:110px 28px 0;pointer-events:none}
+.sky p{position:relative;margin:auto 28px 32px;max-width:340px;color:#dfe2ee;background:#050816cc;border-radius:14px;padding:12px 16px}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.stars svg{position:absolute;left:0;top:0;width:100%;height:200px;overflow:visible}
+.star{position:relative;padding-top:var(--y)}
+.star i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px #ffffff66;margin-bottom:18px}
+.star h3{font-size:clamp(20px,2.6vw,32px);line-height:1.1;margin-bottom:8px}
+.star p{color:var(--mute);font-size:14px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:run 36s linear infinite}
+.marquee span{font-size:22px;font-weight:600;margin-right:44px;color:#cfd3e4}
+.marquee span::after{content:"✦";color:var(--accent);margin-left:44px;font-size:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:28px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#f5b85c80;transform:translateY(-4px)}
+.card h3{font-size:24px;line-height:1.2;margin-bottom:10px}
+.card p,.card li{color:var(--mute)}
+.card ul{padding-left:18px}
+.card small{display:block;color:var(--accent);font-weight:600;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;color:#dfe2ee}
+.more{display:inline-block;margin-top:18px;font-weight:600;color:var(--accent)}
+.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid var(--line);background:var(--card)}
+.about p{font-size:clamp(19px,2.4vw,27px);line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{border:1px solid #ffffff80;border-radius:99px;padding:11px 24px;font-weight:600;font-size:15px}
+.btn:hover,.btn.main{background:#fff;color:var(--bg)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.js .reveal{opacity:0;transform:translateY(28px);transition:.7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){
+ nav{display:none}
+ .two,.about{grid-template-columns:1fr}
+ .about img{max-width:240px}
+ .stars{grid-template-columns:1fr;border-left:1px solid var(--line);padding-left:20px}
+ .stars svg{display:none}
+ .star{padding-top:0;padding-bottom:18px}
+ .star i{position:absolute;left:-27px;top:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee div{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
+<header>
+  <a class="logo" href="#top">HEMANTH.</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <a class="talk" href="#contact">Let's talk</a>
+</header>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="cursor-dot"></div>
-  <div id="cursor-ring"></div>
+<main id="top">
+<section class="screen" id="hero">
+  <canvas id="name" aria-hidden="true"></canvas>
+  <h1 class="sr">Hemanth Sambangi</h1>
+  <p class="hero-foot"><b>Software Engineer at UnifyApps</b>Java automation and full-stack web apps. Scroll to see more.</p>
+</section>
 
-  <!-- LOADING SCREEN -->
-  <div id="loader">
-    <div class="loader-initials">HS</div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar"></div>
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Why me?</h2>
+    <div class="stars reveal">
+      <svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.6,127 20.6,87 40.7,107 60.7,47 80.7,7" fill="none" stroke="#ffffff55" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      <div class="star" style="--y:120px"><i></i><h3>DSA</h3><p>160 days of problem solving<br>C++, Java, Python</p></div>
+      <div class="star" style="--y:80px"><i></i><h3>Web</h3><p>MERN apps<br>Auth and dashboards</p></div>
+      <div class="star" style="--y:100px"><i></i><h3>Cloud</h3><p>Serverless on AWS<br>Lambda, S3, DynamoDB</p></div>
+      <div class="star" style="--y:40px"><i></i><h3>Testing</h3><p>Playwright and TestNG<br>Reusable Java components</p></div>
+      <div class="star" style="--y:0px"><i></i><h3>APIs</h3><p>API Manager policies<br>OAuth 2.0 and JWT</p></div>
     </div>
-    <div class="loader-text">Loading Portfolio</div>
   </div>
+</section>
 
-  <!-- PARTICLE CANVAS -->
-  <canvas id="particle-canvas"></canvas>
+<section class="screen sky">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <h2>From<br>Bobbili</h2>
+  <p>I'm Hemanth, from Bobbili in Andhra Pradesh. I studied in Visakhapatnam and now build software for a living.</p>
+</section>
 
-  <!-- NAVIGATION -->
-  <nav id="navbar">
-    <a href="#hero" class="nav-logo">Hemanth Sambangi</a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="resume.pdf" target="_blank" class="nav-resume">Resume ↗</a></li>
-    </ul>
-    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
+<div class="marquee" aria-label="Skills"><div id="run">
+  <span>Java</span><span>Playwright</span><span>TestNG</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>MySQL</span><span>AWS</span><span>Python</span><span>C++</span><span>JavaScript</span>
+</div></div>
+
+<section id="about">
+  <div class="wrap about reveal">
+    <img src="https://raw.githubusercontent.com/HemanthSambangi2901/My_Portfolio/HEAD/assets/photo.jpeg" alt="Hemanth Sambangi">
+    <div>
+      <p>I'm a Computer Science graduate who likes things that work properly: clean code, solid tests and interfaces people can use without a manual.</p>
+      <div class="btns"><a class="btn main" href="#projects">See my work</a><a class="btn" href="https://hemanth-portfolio-theta.vercel.app/resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
     </div>
-  </nav>
+  </div>
+</section>
 
-  <main>
+<section>
+  <div class="wrap two">
+    <article class="card reveal"><small>By day</small><h3>I test and build API platforms</h3><p>Rate limiting, cache and timeout policies, plus Java automation behind 1,500+ tests at UnifyApps.</p></article>
+    <article class="card reveal"><small>By night</small><h3>I build my own apps</h3><p>A job portal, a learning platform and an expense splitter, all full-stack JavaScript.</p></article>
+  </div>
+</section>
 
-    <!-- ── HERO ── -->
-    <section id="hero">
-      <div class="hero-left">
-        <div class="availability-tag reveal visible">
-          <span class="availability-dot"></span>
-          Available for Opportunities
-        </div>
-        <h1 class="hero-name reveal visible">Hemanth<br>Sambangi</h1>
-        <p class="hero-subtitle reveal visible">
-          <strong>Full-Stack</strong> Developer 
-        </p>
-        <p class="hero-desc reveal visible">
-          B.Tech CSE student at GVP College, building scalable web applications and serverless
-          cloud systems. Passionate about clean code, design patterns, and crafting exceptional
-          digital experiences.
-        </p>
-        <div class="hero-cta reveal visible">
-          <a href="#projects" class="btn-primary">View Projects ✦</a>
-          <a href="#contact"  class="btn-secondary">Get in Touch →</a>
-        </div>
-      </div>
-
-      <div class="hero-right reveal from-right visible">
-        <div class="hero-card-wrap">
-          <div class="hero-orb"></div>
-          <div class="dashed-ring"></div>
-          <div class="hero-card">
-            <div class="card-avatar"><img src="assets/photo.jpeg" alt="Hemanth Kumar" /></div>
-            <div class="card-name">Hemanth Sambangi</div>
-            <div class="card-role">CSE • Full Stack • Cloud</div>
-            <div class="card-stats">
-              <div class="stat">
-                <div class="stat-num">3+</div>
-                <div class="stat-label">Projects</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num">2</div>
-                <div class="stat-label">Internships</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num">8.89</div>
-                <div class="stat-label">CGPA</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── MARQUEE ── -->
-    <div class="marquee-section">
-      <div class="marquee-track">
-        <div class="marquee-item">AICTE Google</div>
-        <div class="marquee-item">AWS Cloud</div>
-        <div class="marquee-item">Android Developer</div>
-        <div class="marquee-item">GVP College</div>
-        <div class="marquee-item">Full-Stack MERN</div>
-        <div class="marquee-item">Vercel Deployment</div>
-        <div class="marquee-item">Serverless Architecture</div>
-        <div class="marquee-item">GeeksforGeeks 160</div>
-        <div class="marquee-item">Udemy Certified</div>
-        <div class="marquee-item">AICTE Google</div>
-        <div class="marquee-item">AWS Cloud</div>
-        <div class="marquee-item">Android Developer</div>
-        <div class="marquee-item">GVP College</div>
-        <div class="marquee-item">Full-Stack MERN</div>
-        <div class="marquee-item">Vercel Deployment</div>
-        <div class="marquee-item">Serverless Architecture</div>
-        <div class="marquee-item">GeeksforGeeks 160</div>
-        <div class="marquee-item">Udemy Certified</div>
-      </div>
+<section id="experience">
+  <div class="wrap">
+    <h2 class="reveal">Experience</h2>
+    <div class="three">
+      <article class="card reveal"><small>June 2026 – Present</small><h3>Software Engineer, UnifyApps</h3>
+        <ul><li>API Manager policies: rate limiting, cache and timeout</li><li>Reusable Java automation components with Playwright and TestNG</li><li>OAuth 2.0 grant flows and RS256 JWT signing</li></ul></article>
+      <article class="card reveal"><small>May – July 2025 · Virtual</small><h3>Android Developer Intern, AICTE</h3><p>Built, tested and deployed Android apps with Kotlin and Jetpack Compose in the Google Android Developer internship.</p></article>
+      <article class="card reveal"><small>May – July 2024 · Virtual</small><h3>Cloud Developer Intern, AICTE</h3><p>Designed and deployed a serverless web app on AWS with EC2, Lambda, S3 and DynamoDB.</p></article>
     </div>
+  </div>
+</section>
 
-    <!-- ── SKILLS ── -->
-    <section id="skills">
-      <div class="section-label reveal">Technical Expertise</div>
-      <h2 class="section-title reveal">Skills &amp; <span>Technologies</span></h2>
-      <p class="section-sub reveal">A broad toolkit spanning languages, frameworks, cloud platforms, and databases.</p>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <div class="two">
+      <article class="card reveal"><small>Expense sharing</small><h3>Splitly</h3><p>Split group expenses four ways and settle up with the fewest payments.</p><div class="tags"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>JWT</span></div><a class="more" href="https://github.com/HemanthSambangi2901/SplitBillApp" target="_blank" rel="noopener">View code ↗</a></article>
+      <article class="card reveal"><small>June 2025</small><h3>Job Portal</h3><p>Job search and resume upload for seekers, with a recruiter dashboard to manage listings and applications.</p><div class="tags"><span>MERN</span><span>Clerk</span><span>Sentry</span><span>Vercel</span></div></article>
+      <article class="card reveal"><small>September 2025</small><h3>Learning Management System</h3><p>Role-based access, course management and student progress tracking.</p><div class="tags"><span>MERN</span><span>Clerk</span><span>RBAC</span><span>Vercel</span></div></article>
+      <article class="card reveal"><small>May 2024</small><h3>Serverless Web App</h3><p>A real-time visitor counter on AWS, served through S3 and CloudFront.</p><div class="tags"><span>Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>S3</span></div></article>
+    </div>
+  </div>
+</section>
 
-      <div class="skills-grid">
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">C/C++</span><span class="skill-pct">94%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-7" data-pct="94"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Java</span><span class="skill-pct">92%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-0" data-pct="92"></div></div>
-        </div>
+<section id="education">
+  <div class="wrap">
+    <h2 class="reveal">Education</h2>
+    <div class="three">
+      <article class="card reveal"><small>Nov 2022 – Apr 2026</small><h3>B.Tech, Computer Science</h3><p>Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam. CGPA 8.92 / 10.</p></article>
+      <article class="card reveal"><small>Certifications</small><h3>Always learning</h3><ul><li>GfG 160: 160 Days of Problem Solving</li><li>The Complete Full-Stack Web Development Bootcamp, Udemy</li></ul></article>
+      <article class="card reveal"><small>Off the keyboard</small><h3>Opening batsman</h3><p>Played for the CSE department in the GPL cricket tournament two years running.</p></article>
+    </div>
+  </div>
+</section>
 
-        
-        
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">JavaScript</span><span class="skill-pct">88%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-2" data-pct="88"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Python</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-1" data-pct="85"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">React.js</span><span class="skill-pct">86%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-3" data-pct="86"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Node.js / Express.js</span><span class="skill-pct">84%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-4" data-pct="84"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">MongoDB / MySQL</span><span class="skill-pct">82%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-6" data-pct="82"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">AWS (EC2, Lambda, S3, DynamoDB)</span><span class="skill-pct">80%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar-fill skill-bar-5" data-pct="80"></div></div>
-        </div>
-        
-        
-      </div>
+<section id="contact">
+  <div class="wrap reveal">
+    <h2>Let's talk</h2>
+    <p style="color:var(--mute)">It's <b id="clock">--:--</b> in India. Say hello.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:hemanthsambangi2901@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/HemanthSambangi2901" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+</main>
 
-      <div class="reveal">
-        <div class="chips-title">Tech Stack Cloud</div>
-        <div class="chips-cloud">
-          <span class="chip"><span class="chip-text">Java</span><i class="chip-icon devicon-java-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">Python</span><i class="chip-icon devicon-python-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">C</span><i class="chip-icon devicon-c-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">C++</span><i class="chip-icon devicon-cplusplus-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">JavaScript</span><i class="chip-icon devicon-javascript-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">SQL</span><i class="chip-icon devicon-azuresqldatabase-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">HTML</span><i class="chip-icon devicon-html5-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">CSS</span><i class="chip-icon devicon-css3-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">React.js</span><i class="chip-icon devicon-react-original colored"></i></span>
-          <span class="chip"><span class="chip-text">Node.js</span><i class="chip-icon devicon-nodejs-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">Express.js</span><i class="chip-icon devicon-express-original"></i></span>
-          <span class="chip"><span class="chip-text">MongoDB</span><i class="chip-icon devicon-mongodb-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">MySQL</span><i class="chip-icon devicon-mysql-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">Vercel</span><i class="chip-icon devicon-vercel-plain"></i></span>
-          <span class="chip"><span class="chip-text">Git</span><i class="chip-icon devicon-git-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">GitHub</span><i class="chip-icon devicon-github-original"></i></span>
-          <span class="chip"><span class="chip-text">Postman</span><i class="chip-icon devicon-postman-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">VS Code</span><i class="chip-icon devicon-vscode-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">Clerk</span><i class="chip-icon devicon-clerk-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">Design Patterns</span><i class="chip-icon devicon-dot-net-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">OOPs</span><i class="chip-icon devicon-java-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">DSA</span><i class="chip-icon devicon-python-plain colored"></i></span>
-          <span class="chip"><span class="chip-text">SDLC</span><i class="chip-icon devicon-git-plain colored"></i></span>
-        </div>
-      </div>
-    </section>
+<footer><div class="wrap"><span>Designed and built by Hemanth Sambangi</span><a href="#top">Back to top ↑</a></div></footer>
 
-    <!-- ── EXPERIENCE ── -->
-    <section id="experience">
-      <div class="section-label reveal">Work History</div>
-      <h2 class="section-title reveal">My <span>Experience</span></h2>
-      <p class="section-sub reveal">Building real-world skills through industry internships and virtual programs.</p>
+<script>
+document.documentElement.classList.add('js');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan);"></div>
-          <div class="exp-card reveal from-right">
-            <div class="exp-header">
-              <div class="exp-title">Android Developer Intern</div>
-              <div class="exp-badge">AICTE</div>
-            </div>
-            <div class="exp-company">AICTE – Google Android Developer Virtual Internship</div>
-            <div class="exp-meta">
-              <span>May 2025 – July 2025</span>
-              <span>Virtual</span>
-            </div>
-            <p class="exp-desc">
-              Designed, built, tested, and deployed Android apps using Kotlin and Jetpack Compose,
-              applying OOPs, design patterns, and full SDLC practices end-to-end. Implemented state
-              management, responsive layouts, and performance optimization; applied debugging and
-              troubleshooting to ensure app stability and maintainability.
-            </p>
-            <div class="exp-chips">
-              <span class="exp-chip">Kotlin</span>
-              <span class="exp-chip">Jetpack Compose</span>
-              <span class="exp-chip">OOPs</span>
-              <span class="exp-chip">SDLC</span>
-              <span class="exp-chip">Performance Optimization</span>
-            </div>
-          </div>
-        </div>
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        <div class="timeline-item">
-          <div class="timeline-dot" style="background:var(--amber);box-shadow:0 0 10px var(--amber);"></div>
-          <div class="exp-card reveal from-right">
-            <div class="exp-header">
-              <div class="exp-title">Cloud Developer Intern</div>
-              <div class="exp-badge" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.3);color:var(--amber);">AICTE</div>
-            </div>
-            <div class="exp-company">AICTE – AWS Cloud Virtual Internship</div>
-            <div class="exp-meta">
-              <span>May 2024 – July 2024</span>
-              <span>Virtual</span>
-            </div>
-            <p class="exp-desc">
-              Designed and deployed a serverless web application on AWS using EC2, Lambda, S3, and
-              DynamoDB, following scalable cloud-native architecture principles. Implemented
-              performance monitoring and resolved cloud infrastructure issues through systematic
-              debugging and troubleshooting techniques.
-            </p>
-            <div class="exp-chips">
-              <span class="exp-chip">AWS EC2</span>
-              <span class="exp-chip">Lambda</span>
-              <span class="exp-chip">S3</span>
-              <span class="exp-chip">DynamoDB</span>
-              <span class="exp-chip">Serverless</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+const run = document.getElementById('run');
+run.innerHTML += run.innerHTML;
 
-    <!-- ── PROJECTS ── -->
-    <section id="projects">
-      <div class="section-label reveal">What I've Built</div>
-      <h2 class="section-title reveal">Featured <span>Projects</span></h2>
-      <p class="section-sub reveal">From full-stack web apps to cloud-native serverless systems.</p>
+const tick = () => document.getElementById('clock').textContent =
+  new Date().toLocaleTimeString('en-IN', {timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit'});
+tick(); setInterval(tick, 15000);
 
-      <div class="projects-grid">
-        <div class="project-card reveal">
-          <div class="project-emoji">💼</div>
-          <div class="project-name">Job Portal</div>
-          <div class="project-date">June 2025</div>
-          <p class="project-desc">Full-stack Job Portal with recruiter and job-seeker dashboards. Modular architecture built with OOPs and design patterns. Features Clerk-based secure authentication, resume uploads, job applications, and candidate review workflows. Deployed on Vercel with Sentry error monitoring.</p>
-          <div class="project-tags">
-            <span class="project-tag">MongoDB</span><span class="project-tag">Express.js</span>
-            <span class="project-tag">React.js</span><span class="project-tag">Node.js</span>
-            <span class="project-tag">Clerk</span><span class="project-tag">Sentry</span>
-            <span class="project-tag">Vercel</span>
-          </div>
-        </div>
+function fit(c){
+  const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+  c.width = w*d; c.height = h*d;
+  const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0);
+  return [x,w,h];
+}
+const visible = c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
-        <div class="project-card reveal">
-          <div class="project-emoji">🎓</div>
-          <div class="project-name">Learning Management System</div>
-          <div class="project-date">Sept 2025</div>
-          <p class="project-desc">Scalable LMS built following full SDLC phases. Includes role-based access control, course management, and student progress tracking. Applied software engineering best practices for maintainability and testing. Deployed on Vercel for seamless access at scale.</p>
-          <div class="project-tags">
-            <span class="project-tag">MongoDB</span><span class="project-tag">Express.js</span>
-            <span class="project-tag">React.js</span><span class="project-tag">Node.js</span>
-            <span class="project-tag">Clerk</span><span class="project-tag">RBAC</span>
-            <span class="project-tag">Vercel</span>
-          </div>
-        </div>
+// Name drawn from particles that move away from the pointer
+const nc = document.getElementById('name');
+let nx, nw, nh, dots = [], mouse = {x:-999, y:-999};
+function buildName(){
+  [nx,nw,nh] = fit(nc);
+  const off = document.createElement('canvas'); off.width = nw; off.height = nh;
+  const o = off.getContext('2d'), word = 'HEMANTH.';
+  o.font = '800 100px "Plus Jakarta Sans", system-ui, sans-serif';
+  const size = Math.min(100 * nw * .9 / o.measureText(word).width, nh * .45);
+  o.font = `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
+  o.fillText(word, nw/2, nh*.47);
+  const px = o.getImageData(0,0,nw,nh).data, gap = nw < 700 ? 3 : 4;
+  dots = [];
+  for (let y=0; y<nh; y+=gap) for (let x=0; x<nw; x+=gap)
+    if (px[(y*nw+x)*4+3] > 128)
+      dots.push({hx:x, hy:y, x:still?x:Math.random()*nw, y:still?y:Math.random()*nh, a:.55+Math.random()*.45});
+}
+function drawName(){
+  nx.clearRect(0,0,nw,nh);
+  for (const p of dots){
+    const dx = p.x-mouse.x, dy = p.y-mouse.y, d = Math.hypot(dx,dy);
+    if (d < 90 && d > 0){ p.x += dx/d*(90-d)*.18; p.y += dy/d*(90-d)*.18; }
+    p.x += (p.hx-p.x)*.07; p.y += (p.hy-p.y)*.07;
+    nx.fillStyle = `rgba(255,255,255,${p.a})`;
+    nx.fillRect(p.x,p.y,2.3,2.3);
+  }
+}
+addEventListener('pointermove', e => { const r = nc.getBoundingClientRect(); mouse = {x:e.clientX-r.left, y:e.clientY-r.top}; });
 
-        <div class="project-card reveal">
-          <div class="project-emoji">☁️</div>
-          <div class="project-name">Serverless Web Application</div>
-          <div class="project-date">May 2024</div>
-          <p class="project-desc">Serverless AWS app with a real-time visitor counter using DynamoDB and API Gateway, demonstrating cloud-native system design and debugging skills. Utilized S3 and CloudFront for static hosting and optimized content delivery, improving performance and reliability at scale.</p>
-          <div class="project-tags">
-            <span class="project-tag">AWS Lambda</span><span class="project-tag">API Gateway</span>
-            <span class="project-tag">DynamoDB</span><span class="project-tag">S3</span>
-            <span class="project-tag">CloudFront</span>
-          </div>
-        </div>
-      </div>
-    </section>
+// Night skyline with twinkling windows
+const sc = document.getElementById('sky');
+let sx, sw, sh, stars = [], blocks = [];
+function buildSky(){
+  [sx,sw,sh] = fit(sc);
+  stars = Array.from({length:Math.round(sw/8)}, () => ({x:Math.random()*sw, y:Math.random()*sh*.7, r:Math.random()*1.3, t:Math.random()*6}));
+  blocks = [];
+  for (let row=0; row<3; row++)
+    for (let x=-20; x<sw;){
+      const w = 34+Math.random()*60, h = sh*(.1+Math.random()*.14) + (2-row)*sh*.08, lit = [];
+      for (let wy=12; wy<h-10; wy+=16) for (let wx=8; wx<w-8; wx+=13)
+        if (Math.random() < .16) lit.push({x:wx, y:wy, t:Math.random()*6});
+      blocks.push({x, w, h, row, lit});
+      x += w + 3;
+    }
+}
+function drawSky(t){
+  const g = sx.createLinearGradient(0,0,0,sh);
+  g.addColorStop(0,'#050816'); g.addColorStop(.65,'#14245a'); g.addColorStop(1,'#3a3560');
+  sx.fillStyle = g; sx.fillRect(0,0,sw,sh);
+  for (const s of stars){ sx.fillStyle = `rgba(255,255,255,${.35+.3*Math.sin(t/900+s.t)})`; sx.fillRect(s.x,s.y,s.r,s.r); }
+  for (const b of blocks){
+    sx.fillStyle = ['#152050','#0d1538','#070c24'][b.row];
+    sx.fillRect(b.x, sh-b.h, b.w, b.h);
+    for (const l of b.lit){ sx.fillStyle = `rgba(245,184,92,${.45+.35*Math.sin(t/1400+l.t*3)})`; sx.fillRect(b.x+l.x, sh-b.h+l.y, 5, 7); }
+  }
+}
 
-    <!-- ── EDUCATION ── -->
-    <section id="education">
-      <div class="section-label reveal">Academic Background</div>
-      <h2 class="section-title reveal">Education &amp; <span>Certifications</span></h2>
-      <p class="section-sub reveal">Strong academic foundation with industry-recognized certifications.</p>
-
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <div class="edu-info">
-            <div class="edu-degree">B.Tech in Computer Science and Engineering</div>
-            <div class="edu-school">Gayatri Vidya Parishad College of Engineering (Autonomous)</div>
-            <div class="edu-meta">Visakhapatnam, AP &nbsp;•&nbsp; Nov 2022 – Present &nbsp;•&nbsp; No Standing Arrears</div>
-          </div>
-          <div class="edu-gpa">
-            <div class="gpa-num">8.89</div>
-            <div class="gpa-label">CGPA / 10</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal" style="margin-bottom:40px;">
-        <div class="courses-title">Relevant Coursework</div>
-        <div class="courses-chips">
-          <span class="course-chip">Data Structures &amp; Algorithms</span>
-          <span class="course-chip">Object-Oriented Programming</span>
-          <span class="course-chip">Operating Systems</span>
-          <span class="course-chip">Database Management</span>
-          <span class="course-chip">Software Engineering (SDLC)</span>
-          <span class="course-chip">Computer Networks</span>
-          <span class="course-chip">Machine Learning</span>
-          <span class="course-chip">Computer Organization</span>
-        </div>
-      </div>
-
-      <div class="certs-section reveal">
-        <div class="courses-title">Certifications &amp; Achievements</div>
-        <div class="cert-cards">
-          <div class="cert-card">
-            <div class="cert-icon">🏆</div>
-            <div>
-              <div class="cert-title">GfG 160 — 160 Days of Problem Solving</div>
-              <div class="cert-desc">22-week competitive coding program strengthening DSA and problem-solving in Java, C++, and Python. (GeeksforGeeks)</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon">🎖️</div>
-            <div>
-              <div class="cert-title">Full-Stack Web Development Bootcamp</div>
-              <div class="cert-desc">Covered REST APIs, databases, front-end/back-end development, and cloud deployment. (Udemy)</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon">🏏</div>
-            <div>
-              <div class="cert-title">GPL Cricket Tournament</div>
-              <div class="cert-desc">Represented CSE Department as opening batsman for two consecutive years, demonstrating teamwork and competitive spirit.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CONTACT ── -->
-    <section id="contact">
-      <div class="section-label reveal">Get In Touch</div>
-      <h2 class="section-title reveal">Let's <span>Connect</span></h2>
-      <p class="section-sub reveal">Open to full-time roles, internships, and exciting collaborations.</p>
-
-      <div class="contact-grid">
-        <div class="contact-cards">
-          <a href="mailto:hemanthsambangi2901@gmail.com" class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-indigo">📧</div>
-            <div><div class="contact-label">Email</div><div class="contact-value">hemanthsambangi2901@gmail.com</div></div>
-          </a>
-          <a href="tel:+916305589478" class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-pink">📱</div>
-            <div><div class="contact-label">Phone</div><div class="contact-value">+91 6305589478</div></div>
-          </a>
-          <div class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-cyan">📍</div>
-            <div><div class="contact-label">Location</div><div class="contact-value">Bobbili, Andhra Pradesh 535558</div></div>
-          </div>
-          <div class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-amber">✅</div>
-            <div><div class="contact-label">Availability</div><div class="contact-value">Open to Opportunities</div></div>
-          </div>
-          <a href="https://www.linkedin.com/in/hemanth-sambangi-ba05622bb/" target="_blank" class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-indigo">🔗</div>
-            <div><div class="contact-label">LinkedIn</div><div class="contact-value">View Profile</div></div>
-          </a>
-          <a href="https://github.com/HemanthSambangi2901" target="_blank" class="contact-card reveal from-left">
-            <div class="contact-icon contact-icon-pink">🐙</div>
-            <div><div class="contact-label">GitHub</div><div class="contact-value">View Repositories</div></div>
-          </a>
-        </div>
-
-        <div class="contact-right reveal from-right">
-          <div class="contact-avatar-wrap">
-            <div class="ripple"></div>
-            <div class="ripple"></div>
-            <div class="ripple"></div>
-            <div class="contact-avatar">HK</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>Designed &amp; built by <strong>Hemanth Kumar</strong> · © 2025 · All rights reserved.</p>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="js/main.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/cursor.js"></script>
-  <script src="js/animations.js"></script>
-
+function build(){ buildName(); buildSky(); if (still){ drawName(); drawSky(0); } }
+function loop(t){ if (visible(nc)) drawName(); if (visible(sc)) drawSky(t); requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { build(); if (!still) requestAnimationFrame(loop); });
+let width = innerWidth, timer;
+addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(timer); timer = setTimeout(build, 200); });
+</script>
 </body>
 </html>
